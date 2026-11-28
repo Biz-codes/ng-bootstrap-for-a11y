@@ -156,7 +156,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 
 - [x] 4.1 Page: `TutorialLayoutComponent` with eight `TutorialSectionComponent`s, `StatusBadgeComponent`, `OnThisPageComponent`, previous/next links
 - [x] 4.2 Section 1, Ticket: `TicketComponent` with placeholder slots and real ng-bootstrap and WCAG links
-- [ ] 4.3 "Before" example component: icon-only buttons with no accessible name or tooltip
+- [x] 4.3 "Before" example component: icon-only buttons with no accessible name or tooltip
 - [ ] 4.4 Section 2, Current implementation: `WorkingExampleComponent` with the "before" example and its source files as `files`
 - [ ] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
 - [ ] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"

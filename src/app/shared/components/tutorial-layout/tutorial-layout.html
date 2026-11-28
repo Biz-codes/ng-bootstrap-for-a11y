@@ -1,6 +1,6 @@
 <div class="row gy-4">
   <div class="col-12 col-xl-9 d-flex flex-wrap align-items-center gap-3">
-    <h1 class="mb-0">{{ title() }}</h1>
+    <h1 class="mb-0 text-break">{{ title() }}</h1>
     @if (status(); as status) {
       <app-status-badge [status]="status" />
     }

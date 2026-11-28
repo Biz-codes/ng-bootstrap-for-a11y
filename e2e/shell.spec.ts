@@ -29,12 +29,17 @@ test.describe('layout by width', () => {
 
   test('never scrolls the page sideways', async ({ page }) => {
     for (const path of ['/', '/dev/components']) {
-      await page.goto(path);
-      await expect(page.locator('main h1')).toBeVisible();
-      const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(overflow, path).toBeLessThanOrEqual(0);
+      for (const font of [undefined, 'Verdana']) {
+        await page.goto(path);
+        await expect(page.locator('main h1')).toBeVisible();
+        if (font) {
+          await page.addStyleTag({ content: `* { font-family: ${font} !important; }` });
+        }
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow, `${path} (${font ?? 'site font'})`).toBeLessThanOrEqual(0);
+      }
     }
   });
 });

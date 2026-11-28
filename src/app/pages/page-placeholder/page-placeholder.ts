@@ -8,7 +8,7 @@ import { StatusBadgeComponent } from '../../shared/components/status-badge/statu
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="d-flex flex-wrap align-items-center gap-3">
-      <h1 class="mb-0">{{ navItem().title }}</h1>
+      <h1 class="mb-0 text-break">{{ navItem().title }}</h1>
       @if (navItem().status; as status) {
         <app-status-badge [status]="status" />
       }

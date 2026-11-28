@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         @if (number() !== undefined) {
           <span class="small fw-bold text-primary">{{ number() }}</span>
         }
-        <h2 class="mb-0">{{ heading() }}</h2>
+        <h2 class="mb-0 text-break">{{ heading() }}</h2>
       </div>
       <ng-content />
     </section>

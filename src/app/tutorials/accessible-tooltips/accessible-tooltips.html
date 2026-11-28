@@ -1,0 +1,66 @@
+<app-tutorial-layout
+  [title]="navItem().title"
+  [status]="navItem().status"
+  [previous]="previous()"
+  [next]="next()"
+>
+  <div class="d-flex flex-column gap-3">
+    <p class="small text-body-secondary mb-0">
+      [X] min · Tested with Angular [version] and ng-bootstrap [version]
+    </p>
+    <p class="lead mb-0">[The problem in one sentence: who is affected and how]</p>
+    <p class="mb-0">[What the reader will have when they finish]</p>
+  </div>
+
+  <app-tutorial-section [id]="sections.ticket.id" [heading]="sections.ticket.heading" [number]="1">
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.current.id"
+    [heading]="sections.current.heading"
+    [number]="2"
+  >
+    <p class="mb-0">[Where this code comes from and what it is meant to do]</p>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.testingBefore.id"
+    [heading]="sections.testingBefore.heading"
+    [number]="3"
+  >
+    <p class="mb-0">[What you tested with, and that the results below are what you observed]</p>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.unboxing.id"
+    [heading]="sections.unboxing.heading + ' ngbTooltip'"
+    [number]="4"
+  >
+    <p class="mb-0">[What adding the directive with no options changes, and how you checked]</p>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.refactor.id"
+    [heading]="sections.refactor.heading"
+    [number]="5"
+  >
+  </app-tutorial-section>
+
+  <app-tutorial-section [id]="sections.final.id" [heading]="sections.final.heading" [number]="6">
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.automated.id"
+    [heading]="sections.automated.heading"
+    [number]="7"
+  >
+    <p class="mb-0">[What the tests protect against, and what automated tests can't catch]</p>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.testingAfter.id"
+    [heading]="sections.testingAfter.heading"
+    [number]="8"
+  >
+  </app-tutorial-section>
+</app-tutorial-layout>

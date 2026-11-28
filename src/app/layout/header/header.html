@@ -1,0 +1,56 @@
+<header class="navbar border-bottom bg-body px-3 px-md-4 py-2">
+  <div class="d-flex align-items-center gap-2 flex-grow-1">
+    <button
+      type="button"
+      class="btn btn-outline-secondary text-body d-lg-none p-2"
+      aria-label="Open navigation"
+      ngbTooltip="Open navigation"
+      placement="bottom"
+      [attr.aria-expanded]="navOpen()"
+      (click)="openNav(navPanel)"
+    >
+      <svg
+        class="d-block"
+        width="26"
+        height="26"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <line x1="4" y1="6" x2="20" y2="6" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="18" x2="20" y2="18" />
+      </svg>
+    </button>
+    <a
+      routerLink="/"
+      class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold me-auto py-0"
+    >
+      <span
+        class="d-inline-flex align-items-center justify-content-center rounded-2 bg-primary text-white small fw-bold p-2"
+        aria-hidden="true"
+        >a11y</span
+      >
+      {{ siteName }}
+    </a>
+  </div>
+</header>
+
+<ng-template #navPanel let-panel>
+  <div class="offcanvas-header border-bottom">
+    <h2 class="offcanvas-title h5 mb-0" [id]="navTitleId">Navigation</h2>
+    <button
+      type="button"
+      class="btn-close p-3"
+      aria-label="Close navigation"
+      (click)="panel.dismiss('close')"
+    ></button>
+  </div>
+  <div class="offcanvas-body p-0">
+    <app-side-nav (navigate)="closeForNavigation()" />
+  </div>
+</ng-template>

@@ -1,29 +1,72 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  TemplateRef,
+  inject,
+  signal,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationStart, Router, RouterLink } from '@angular/router';
+import { NgbOffcanvas, NgbOffcanvasRef, NgbTooltip } from '@ng-bootstrap/ng-bootstrap';
+import { filter } from 'rxjs';
 import { SITE_NAME } from '../../site-title-strategy';
+import { MainFocusService } from '../main-focus';
+import { SideNavComponent } from '../side-nav/side-nav';
+
+let nextId = 0;
 
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  imports: [NgbTooltip, RouterLink, SideNavComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <header class="navbar border-bottom bg-body px-3 px-md-4 py-2">
-      <div class="d-flex align-items-center gap-2 flex-grow-1">
-        <a
-          routerLink="/"
-          class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold me-auto py-0"
-        >
-          <span
-            class="d-inline-flex align-items-center justify-content-center rounded-2 bg-primary text-white small fw-bold p-2"
-            aria-hidden="true"
-            >a11y</span
-          >
-          {{ siteName }}
-        </a>
-      </div>
-    </header>
-  `,
+  templateUrl: './header.html',
 })
 export class HeaderComponent {
   protected readonly siteName = SITE_NAME;
+  protected readonly navTitleId = `site-nav-panel-title-${nextId++}`;
+  protected readonly navOpen = signal(false);
+
+  private readonly offcanvas = inject(NgbOffcanvas);
+  private readonly mainFocus = inject(MainFocusService);
+  private panelRef: NgbOffcanvasRef | undefined;
+  private closingForNavigation = false;
+
+  constructor() {
+    inject(Router)
+      .events.pipe(
+        filter((event) => event instanceof NavigationStart),
+        takeUntilDestroyed(inject(DestroyRef)),
+      )
+      .subscribe(() => this.closeForNavigation());
+  }
+
+  protected openNav(content: TemplateRef<unknown>): void {
+    if (this.panelRef) {
+      return;
+    }
+    const ref = this.offcanvas.open(content, {
+      ariaLabelledBy: this.navTitleId,
+      position: 'start',
+      panelClass: 'bg-body-tertiary',
+    });
+    this.panelRef = ref;
+    this.navOpen.set(true);
+    ref.hidden.subscribe(() => {
+      this.panelRef = undefined;
+      this.navOpen.set(false);
+      if (this.closingForNavigation) {
+        this.closingForNavigation = false;
+        setTimeout(() => this.mainFocus.focusMain());
+      }
+    });
+  }
+
+  protected closeForNavigation(): void {
+    if (!this.panelRef || this.closingForNavigation) {
+      return;
+    }
+    this.closingForNavigation = true;
+    this.panelRef.close();
+  }
 }

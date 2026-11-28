@@ -3,6 +3,7 @@ import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './layout/footer/footer';
 import { HeaderComponent } from './layout/header/header';
 import { MAIN_ID, MainFocusService } from './layout/main-focus';
+import { RouteFocusService } from './layout/route-focus';
 import { SideNavComponent } from './layout/side-nav/side-nav';
 
 @Component({
@@ -13,6 +14,10 @@ import { SideNavComponent } from './layout/side-nav/side-nav';
 export class App {
   protected readonly mainId = MAIN_ID;
   private readonly mainFocus = inject(MainFocusService);
+
+  constructor() {
+    inject(RouteFocusService).start();
+  }
 
   protected skipToMain(event: Event): void {
     if (this.mainFocus.focusMain()) {

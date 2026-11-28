@@ -137,7 +137,7 @@ One commit per component, in table order:
 - [x] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
 - [x] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
 - [x] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
-- [ ] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
+- [x] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
 - [ ] 2.9 Not found page
 - [ ] 2.10 Tests: shell renders, skip link, offcanvas open/close and focus return, axe on each breakpoint
 
@@ -197,8 +197,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 1.3 | Headings 44 / 30 / 21px, bold | `$h1-font-size` 2.75rem, `$h2-font-size` 1.875rem, `$h3-font-size` 1.3125rem, `$headings-font-weight` 700; Bootstrap scales them down below 1200px | Matches at 1200px and up |
 | 1.4 | "On this page" column starts level with the `<h1>` | Starts level with the first section, below the `<h1>` row | Differs |
 | 1.4 | List links about 33px tall (6px 10px padding, 14px text) | 44px tall (`.small .lh-lg .py-2`), per DESIGN.md touch targets | Differs |
-| 1.4 | Active section highlighted, `aria-current="location"` | No active state yet | Pending 2.8 |
-| 1.4 | `.sticky-top` | `.sticky-xl-top`, top offset 0 | Offset pending 2.3 header |
+| 1.4 | Active section highlighted, `aria-current="location"` | Built in 2.8: `.bg-primary-subtle .text-primary-emphasis .fw-semibold` and `aria-current="location"` on the section in the top 40% of the viewport (`IntersectionObserver`), or the link just chosen | Matches |
+| 1.4 | `.sticky-top` | `.sticky-xl-top`, top offset 0; the site header isn't sticky, so no offset is needed | Matches |
 | 1.4 | Phone: full-width bordered "On this page" button with down chevron | Same; chevron points up when open; list closes after a link is chosen | Matches, plus behavior |
 | 1.5 | Header: type icon, type, id, status | `.card-header .bg-body-tertiary`; icon on `.bg-info`, id in `<code>`, status `.badge .bg-secondary-subtle .text-uppercase` | Matches |
 | 1.5 | Summary, Description, Acceptance criteria; side column with Component, Labels, Links | Same fields, as `<dl>` groups; empty optional fields are omitted | Matches |
@@ -248,6 +248,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 2.6 | Behavior note: focus moves to Close; Escape or Close dismisses and returns focus to the menu button; page behind is inert | Same, through `NgbOffcanvas`; choosing a link (or any navigation) also closes it and moves focus to the new page's `<h1>` | Matches, plus behavior |
 | 2.7 | 44px bordered icon link, code icon, `aria-label="View source code"`, `href="#"` | `.btn .btn-outline-secondary .text-body .p-2` link to the GitHub repository, same icon and `aria-label`, plus `ngbTooltip` | Matches, plus tooltip |
 | 2.7 | "Switch to dark theme" icon button beside the source link | Not built | Later (dark mode) |
+| 2.8 | Not shown | After each navigation (not the first page load), focus moves to the new page's `<h1>`, or to the heading of a `#fragment` target; new pages scroll to the top, Back restores the scroll position, fragment links scroll to their target, and choosing the same fragment link again scrolls again | Added, not visible |
 
 ## Open questions
 

@@ -1,8 +1,9 @@
-import { expectNoAxeViolations } from '../../../testing/axe';
+import { expectNoAxeViolations, runAxe } from '../../../testing/axe';
 import { renderPage, RenderedPage, textOf } from '../../../testing/page';
 import { SITE_NAME } from '../../site-title-strategy';
 import { TUTORIAL_SECTION_LIST } from '../tutorial-sections';
 import { AccessibleTooltipsComponent } from './accessible-tooltips';
+import { SOURCES as BEFORE_SOURCES } from './examples/before/sources.generated';
 
 describe('AccessibleTooltipsComponent', () => {
   let page: RenderedPage;
@@ -121,6 +122,40 @@ describe('AccessibleTooltipsComponent', () => {
           'https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html',
         ],
       ]);
+    });
+  });
+
+  describe('section 2, current implementation', () => {
+    const section = () => page.element.querySelector<HTMLElement>('#current-implementation')!;
+    const example = () => section().querySelector('app-working-example')!;
+
+    it('keeps the outline placeholder', () => {
+      expect(textOf(section())).toContain(
+        '[Where this code comes from and what it is meant to do]',
+      );
+    });
+
+    it('labels the live example "Live example · Before"', () => {
+      expect(textOf(example().querySelector('[role="group"] .card-header'))).toBe(
+        'Live example · Before',
+      );
+    });
+
+    it('renders the real "before" toolbar, marked as the broken example', () => {
+      const wrapper = example().querySelector('[data-a11y-example="before"]')!;
+      expect(wrapper.querySelector('app-toolbar')).not.toBeNull();
+      expect(wrapper.querySelectorAll('button')).toHaveLength(3);
+    });
+
+    it('offers the "before" source files, generated from the real files', () => {
+      const tabs = [...example().querySelectorAll('[role="tab"]')].map(textOf);
+      expect(tabs).toEqual(BEFORE_SOURCES.map((file) => file.name));
+      expect(tabs).toEqual(['toolbar.html', 'toolbar.ts']);
+    });
+
+    it('is the only part of the page that axe skips', async () => {
+      expect(await runAxe(section())).not.toEqual([]);
+      await expectNoAxeViolations(section());
     });
   });
 

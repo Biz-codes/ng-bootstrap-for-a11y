@@ -13,6 +13,22 @@
   </div>
 
   <app-tutorial-section [id]="sections.ticket.id" [heading]="sections.ticket.heading" [number]="1">
+    <app-ticket
+      ticketId="A11Y-1"
+      type="Story"
+      status="To do"
+      component="Toolbar"
+      [labels]="['a11y', 'refactor']"
+      [criteria]="criteria"
+      [ngbLinks]="ngbLinks"
+      [wcagLinks]="wcagLinks"
+    >
+      <span ticketSummary>[One line: the user-facing problem, not the fix]</span>
+      <span ticketDescription class="d-flex flex-column gap-1">
+        <span>[User story: As a [user], I want [goal] so that [benefit]]</span>
+        <span>[Context: where the toolbar lives and how it is used]</span>
+      </span>
+    </app-ticket>
   </app-tutorial-section>
 
   <app-tutorial-section

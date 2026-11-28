@@ -155,7 +155,7 @@ One commit per component, in table order:
 Tutorial 1 is assembled from Phase 1 components, one commit per step:
 
 - [x] 4.1 Page: `TutorialLayoutComponent` with eight `TutorialSectionComponent`s, `StatusBadgeComponent`, `OnThisPageComponent`, previous/next links
-- [ ] 4.2 Section 1, Ticket: `TicketComponent` with placeholder slots and real ng-bootstrap and WCAG links
+- [x] 4.2 Section 1, Ticket: `TicketComponent` with placeholder slots and real ng-bootstrap and WCAG links
 - [ ] 4.3 "Before" example component: icon-only buttons with no accessible name or tooltip
 - [ ] 4.4 Section 2, Current implementation: `WorkingExampleComponent` with the "before" example and its source files as `files`
 - [ ] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
@@ -258,6 +258,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.1 | "Refactor" and "ngbTooltip" badges, clock icon, "[X] min · Tested with Angular [version] and ng-bootstrap [version]" under the `<h1>` | Status badge beside the `<h1>`; the time and versions line is a plain `.small .text-body-secondary` placeholder paragraph with no badges or icon | Differs |
 | 4.1 | Previous "How tutorials work", next "[Next tutorial]" | Previous and next come from the nav order: previous is "Manual a11y testing"; no next link while this is the last page | Differs |
 | 4.1 | How tutorials work cards: "Ticket", "Manual testing: before", "Manual testing: after" | Section names live in `src/app/tutorials/tutorial-sections.ts` and match the tutorial mockup headings ("The ticket", "Manual testing: before", "Manual testing: after"); the How tutorials work page reads the same list | Matches tutorial mockup |
+| 4.2 | Acceptance criteria prompts that describe each criterion ("[Given / When / Then: every icon-only button has an accessible name]", "[Tooltip appears on keyboard focus, not only on hover]", and so on) | Four generic "[Acceptance criterion]" placeholders, AC1 to AC4, so the criteria are written by the owner | Differs |
 
 ## Open questions
 

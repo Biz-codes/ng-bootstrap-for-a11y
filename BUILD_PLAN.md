@@ -134,7 +134,7 @@ One commit per component, in table order:
 - [x] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
 - [x] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
 - [x] 2.4 Skip link to `<main>`
-- [ ] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
+- [x] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
 - [ ] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
 - [ ] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
 - [ ] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
@@ -241,6 +241,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 2.3 | Side nav column 240px wide on `#F7F5FC` with a right border | `.col-lg-3 .col-xxl-2 .bg-body-tertiary .border-end` (about 248px at 992px, 360px at 1440px, 233px at 1400px and up) | Differs (wider at `xl`) |
 | 2.3 | Footer inside `<main>`, under the page content: [Author name] · [Portfolio link] · [Last updated: date] | `<footer>` after `<main>` in the same column, so it's a `contentinfo` landmark; the three placeholders as a `.list-unstyled .d-flex` list without the "·" separators | Differs |
 | 2.4 | First Tab stop: "Skip to main content", `.visually-hidden-focusable` | Same; shown top left on `.bg-body` with a border when focused; moves focus to the page `<h1>` inside `<main>` (falls back to the `#main` link) | Matches, plus behavior |
+| 2.5 | Nav links 15px, 10px × 12px padding, body color; active: `#EDE9FE` background, `#4C1D95` semibold text, `aria-current="page"` | `.nav-pills .flex-column`, `.nav-link .small .lh-lg .py-2 .px-3` (14px, 44px tall), `.text-body` when inactive; active through `$nav-pills-link-active-bg: $primary-bg-subtle` and `$nav-pills-link-active-color: $primary-text-emphasis`, plus `.fw-semibold` and `aria-current="page"` | Matches (1px smaller text) |
+| 2.5 | Group labels: 12px uppercase bold secondary `<p>` | Same, and each group's list is named by its label (`aria-labelledby`) | Matches |
 
 ## Open questions
 

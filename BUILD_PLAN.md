@@ -147,7 +147,7 @@ One commit per component, in table order:
 - [x] 3.2 About this project, How tutorials work, Writing conventions: heading plus placeholders
 - [x] 3.3 Automated Testing: axe included
 - [x] 3.4 Manual Testing, with outline for keyboard navigation, screen reader, developer tools, etc.
-- [ ] 3.5 `StatusBadgeComponent` next to the `<h1>` of any page that isn't finished
+- [x] 3.5 `StatusBadgeComponent` next to the `<h1>` of any page that isn't finished
 - [ ] 3.6 Tests: one spec per page, axe included
 
 ### Phase 4: Tutorial pages

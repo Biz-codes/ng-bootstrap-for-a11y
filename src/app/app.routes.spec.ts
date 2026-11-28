@@ -43,10 +43,11 @@ describe('app routes', () => {
         expect(TestBed.inject(Title).getTitle()).toBe(`${item.title} | ${SITE_NAME}`);
       });
 
-      it('shows the status badge when the page has a status', () => {
+      it('shows the status badge next to the h1 when the page has a status', () => {
         const badge = harness.routeNativeElement!.querySelector('app-status-badge');
         if (item.status) {
-          expect(badge).not.toBeNull();
+          const heading = harness.routeNativeElement!.querySelector('h1')!;
+          expect(heading.parentElement!.contains(badge)).toBe(true);
         } else {
           expect(badge).toBeNull();
         }

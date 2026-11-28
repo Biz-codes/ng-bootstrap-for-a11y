@@ -158,7 +158,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 4.2 Section 1, Ticket: `TicketComponent` with placeholder slots and real ng-bootstrap and WCAG links
 - [x] 4.3 "Before" example component: icon-only buttons with no accessible name or tooltip
 - [x] 4.4 Section 2, Current implementation: `WorkingExampleComponent` with the "before" example and its source files as `files`
-- [ ] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
+- [x] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
 - [ ] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"
 - [ ] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
 - [ ] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
@@ -261,6 +261,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.2 | Acceptance criteria prompts that describe each criterion ("[Given / When / Then: every icon-only button has an accessible name]", "[Tooltip appears on keyboard focus, not only on hover]", and so on) | Four generic "[Acceptance criterion]" placeholders, AC1 to AC4, so the criteria are written by the owner | Differs |
 | 4.3–4.4 | Code tabs `toolbar.component.html`, `toolbar.component.ts`, `toolbar.component.scss` holding placeholder comments | Tabs `toolbar.html` and `toolbar.ts` (current Angular file naming, no stylesheet) showing the real source of the running example, copied in by `npm run snippets` | Differs |
 | 4.3–4.4 | Edit, delete, and share icon buttons | Same three icons, as a real component rendered in the live example | Matches |
+| 4.5 | Rows named "Keyboard", "Screen reader" (NVDA + Firefox, VoiceOver + Safari), "Hover and focus", with tools and WCAG numbers filled in | Four rows of "[Test]", "[Tool]", "[Observed result]", "[WCAG criterion]", each marked Fail | Differs |
+| 4.5 | Screenshot placeholder ("[Screenshot: screen reader speech output for the toolbar]") with a caption | `VideoComponent` placeholder ("Screen recording coming soon...") with a caption placeholder, as the plan specifies | Differs |
 
 ## Open questions
 

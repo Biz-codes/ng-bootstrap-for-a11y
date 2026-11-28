@@ -159,6 +159,50 @@ describe('AccessibleTooltipsComponent', () => {
     });
   });
 
+  describe('section 3, manual testing before', () => {
+    const section = () => page.element.querySelector<HTMLElement>('#manual-testing-before')!;
+
+    it('keeps the outline placeholder', () => {
+      expect(textOf(section())).toContain(
+        '[What you tested with, and that the results below are what you observed]',
+      );
+    });
+
+    it('shows a results table named "Manual testing results: before"', () => {
+      const table = section().querySelector('table')!;
+      expect(textOf(table.querySelector('caption'))).toBe('Manual testing results: before');
+      expect([...table.querySelectorAll('thead th')].map(textOf)).toEqual([
+        'Test',
+        'Tool',
+        'What happened',
+        'WCAG',
+        'Result',
+      ]);
+    });
+
+    it('has four placeholder rows, each marked Fail', () => {
+      const rows = [...section().querySelectorAll('tbody tr')];
+      expect(rows).toHaveLength(4);
+      for (const row of rows) {
+        expect([...row.children].map(textOf)).toEqual([
+          '[Test]',
+          '[Tool]',
+          '[Observed result]',
+          '[WCAG criterion]',
+          'Fail',
+        ]);
+      }
+    });
+
+    it('shows the screen recording placeholder with a caption placeholder', () => {
+      const video = section().querySelector('app-video')!;
+      expect(textOf(video)).toContain('Screen recording coming soon...');
+      expect(textOf(video.querySelector('figcaption'))).toBe(
+        '[Caption: what the video demonstrates]',
+      );
+    });
+  });
+
   it('has no axe violations', async () => {
     await expectNoAxeViolations(page.element);
   });

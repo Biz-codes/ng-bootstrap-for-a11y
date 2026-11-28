@@ -203,6 +203,40 @@ describe('AccessibleTooltipsComponent', () => {
     });
   });
 
+  describe('section 4, unboxing', () => {
+    const section = () => page.element.querySelector<HTMLElement>('#unboxing')!;
+    const callouts = () => [...section().querySelectorAll('app-callout')];
+
+    it('keeps the outline placeholder', () => {
+      expect(textOf(section())).toContain(
+        '[What adding the directive with no options changes, and how you checked]',
+      );
+    });
+
+    it('shows "In the box" and "You still add" callouts side by side from md', () => {
+      expect(callouts().map((callout) => textOf(callout.querySelector('strong')))).toEqual([
+        'In the box',
+        'You still add',
+      ]);
+      expect(section().querySelector('.row')?.classList).toContain('row-cols-md-2');
+    });
+
+    it('lists placeholder behaviors in each callout', () => {
+      const items = callouts().map((callout) => [...callout.querySelectorAll('li')].map(textOf));
+      expect(items).toEqual([
+        [
+          '[Default behavior 1, linked to the API docs]',
+          '[Default behavior 2, and how you verified it]',
+          '[Default behavior 3]',
+        ],
+        [
+          '[What the directive does not do for you, e.g. the accessible name]',
+          '[Anything else the defaults leave out]',
+        ],
+      ]);
+    });
+  });
+
   it('has no axe violations', async () => {
     await expectNoAxeViolations(page.element);
   });

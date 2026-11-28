@@ -1,1 +1,14 @@
-<router-outlet />
+<app-header />
+<div class="container-fluid">
+  <div class="row">
+    <div class="d-none d-lg-block col-lg-3 col-xxl-2 bg-body-tertiary border-end px-0">
+      <app-side-nav />
+    </div>
+    <div class="col-12 col-lg-9 col-xxl-10 d-flex flex-column px-3 px-md-5">
+      <main id="main" class="flex-grow-1 py-5">
+        <router-outlet />
+      </main>
+      <app-footer />
+    </div>
+  </div>
+</div>

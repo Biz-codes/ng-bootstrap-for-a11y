@@ -132,7 +132,7 @@ One commit per component, in table order:
 
 - [x] 2.1 Nav data file: groups (Overview, Foundations, Refactors), routes, titles, status
 - [x] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
-- [ ] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
+- [x] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
 - [ ] 2.4 Skip link to `<main>`
 - [ ] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
 - [ ] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
@@ -237,6 +237,9 @@ Running list for 5.3 and a possible wireframe revision.
 | 1.14 | No demo screen | `/dev/components` (dev builds only): every Phase 1 component in a `TutorialLayoutComponent` page, no site header or side nav until Phase 2 | Added |
 | 2.1 | Foundations: "Set up Bootstrap and ng-bootstrap", "Manual a11y testing" | Adds "Automated testing" (3.3) between them | Differs |
 | 2.1 | Nav item badges: "Planned" (gray), "New" (`$primary`) | Each item has a `status` (`coming-soon` / `under-construction`) for page badges; no badges in the nav | Not built |
+| 2.3 | Header: brand link with a 36px `$primary` "a11y" mark and the site name, bottom border | `.navbar .border-bottom`; `.navbar-brand` with a `.bg-primary .rounded-2 .p-2` mark (hidden from assistive technology) and the site name | Matches |
+| 2.3 | Side nav column 240px wide on `#F7F5FC` with a right border | `.col-lg-3 .col-xxl-2 .bg-body-tertiary .border-end` (about 248px at 992px, 360px at 1440px, 233px at 1400px and up) | Differs (wider at `xl`) |
+| 2.3 | Footer inside `<main>`, under the page content: [Author name] · [Portfolio link] · [Last updated: date] | `<footer>` after `<main>` in the same column, so it's a `contentinfo` landmark; the three placeholders as a `.list-unstyled .d-flex` list without the "·" separators | Differs |
 
 ## Open questions
 

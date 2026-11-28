@@ -133,7 +133,7 @@ One commit per component, in table order:
 - [x] 2.1 Nav data file: groups (Overview, Foundations, Refactors), routes, titles, status
 - [x] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
 - [x] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
-- [ ] 2.4 Skip link to `<main>`
+- [x] 2.4 Skip link to `<main>`
 - [ ] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
 - [ ] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
 - [ ] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
@@ -240,6 +240,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 2.3 | Header: brand link with a 36px `$primary` "a11y" mark and the site name, bottom border | `.navbar .border-bottom`; `.navbar-brand` with a `.bg-primary .rounded-2 .p-2` mark (hidden from assistive technology) and the site name | Matches |
 | 2.3 | Side nav column 240px wide on `#F7F5FC` with a right border | `.col-lg-3 .col-xxl-2 .bg-body-tertiary .border-end` (about 248px at 992px, 360px at 1440px, 233px at 1400px and up) | Differs (wider at `xl`) |
 | 2.3 | Footer inside `<main>`, under the page content: [Author name] · [Portfolio link] · [Last updated: date] | `<footer>` after `<main>` in the same column, so it's a `contentinfo` landmark; the three placeholders as a `.list-unstyled .d-flex` list without the "·" separators | Differs |
+| 2.4 | First Tab stop: "Skip to main content", `.visually-hidden-focusable` | Same; shown top left on `.bg-body` with a border when focused; moves focus to the page `<h1>` inside `<main>` (falls back to the `#main` link) | Matches, plus behavior |
 
 ## Open questions
 

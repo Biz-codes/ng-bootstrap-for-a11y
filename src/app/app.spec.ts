@@ -62,4 +62,43 @@ describe('App', () => {
     const element = await renderAt('/');
     await expectNoAxeViolations(element, { rules: { region: { enabled: true } } });
   });
+
+  describe('skip link', () => {
+    const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+    it('is the first focusable element, labelled "Skip to main content"', async () => {
+      const element = await renderAt('/about');
+      const first = element.querySelector<HTMLAnchorElement>(focusableSelector)!;
+      expect(first.textContent?.trim()).toBe('Skip to main content');
+      expect(first.getAttribute('href')).toBe('#main');
+    });
+
+    it('is hidden until focused', async () => {
+      const element = await renderAt('/about');
+      const skip = element.querySelector<HTMLAnchorElement>(focusableSelector)!;
+      expect(skip.classList).toContain('visually-hidden-focusable');
+    });
+
+    it('moves focus to the page h1 without leaving the page', async () => {
+      const element = await renderAt('/about');
+      const skip = element.querySelector<HTMLAnchorElement>(focusableSelector)!;
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+      skip.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(true);
+      const h1 = element.querySelector('main h1')!;
+      expect(document.activeElement).toBe(h1);
+      expect(h1.getAttribute('tabindex')).toBe('-1');
+      expect(TestBed.inject(Router).url).toBe('/about');
+    });
+
+    it('falls back to the link when there is nothing to focus', async () => {
+      const fixture = await renderApp();
+      const element: HTMLElement = fixture.nativeElement;
+      element.querySelector('main')!.removeAttribute('id');
+      const skip = element.querySelector<HTMLAnchorElement>(focusableSelector)!;
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+      skip.dispatchEvent(event);
+      expect(event.defaultPrevented).toBe(false);
+    });
+  });
 });

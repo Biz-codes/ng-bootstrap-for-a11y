@@ -1,1 +1,20 @@
-<router-outlet />
+<a
+  [href]="'#' + mainId"
+  class="visually-hidden-focusable position-absolute top-0 start-0 z-3 m-2 px-3 py-2 bg-body border rounded-2 fw-semibold"
+  (click)="skipToMain($event)"
+  >Skip to main content</a
+>
+<app-header />
+<div class="container-fluid">
+  <div class="row">
+    <div class="d-none d-lg-block col-lg-3 col-xxl-2 bg-body-tertiary border-end px-0">
+      <app-side-nav />
+    </div>
+    <div class="col-12 col-lg-9 col-xxl-10 d-flex flex-column px-3 px-md-5">
+      <main [id]="mainId" class="flex-grow-1 py-5">
+        <router-outlet />
+      </main>
+      <app-footer />
+    </div>
+  </div>
+</div>

@@ -30,10 +30,15 @@
       @for (section of sections(); track section.id) {
         <li class="nav-item">
           <a
-            class="nav-link small lh-lg px-2 py-2 rounded text-body"
+            class="nav-link small lh-lg px-2 py-2 rounded"
+            [class.text-body]="activeId() !== section.id"
+            [class.bg-primary-subtle]="activeId() === section.id"
+            [class.text-primary-emphasis]="activeId() === section.id"
+            [class.fw-semibold]="activeId() === section.id"
+            [attr.aria-current]="activeId() === section.id ? 'location' : null"
             [routerLink]="[]"
             [fragment]="section.id"
-            (click)="collapse()"
+            (click)="choose(section.id)"
             >{{ section.heading }}</a
           >
         </li>

@@ -130,16 +130,16 @@ One commit per component, in table order:
 
 ### Phase 2: App shell
 
-- [ ] 2.1 Nav data file: groups (Overview, Foundations, Refactors), routes, titles, status
-- [ ] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
-- [ ] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
-- [ ] 2.4 Skip link to `<main>`
-- [ ] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
-- [ ] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
-- [ ] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
-- [ ] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
-- [ ] 2.9 Not found page
-- [ ] 2.10 Tests: shell renders, skip link, offcanvas open/close and focus return, axe on each breakpoint
+- [x] 2.1 Nav data file: groups (Overview, Foundations, Refactors), routes, titles, status
+- [x] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
+- [x] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
+- [x] 2.4 Skip link to `<main>`
+- [x] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
+- [x] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
+- [x] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
+- [x] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
+- [x] 2.9 Not found page
+- [x] 2.10 Tests: shell renders, skip link, offcanvas open/close and focus return, axe on each breakpoint
 
 ### Phase 3: Overview pages
 
@@ -197,8 +197,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 1.3 | Headings 44 / 30 / 21px, bold | `$h1-font-size` 2.75rem, `$h2-font-size` 1.875rem, `$h3-font-size` 1.3125rem, `$headings-font-weight` 700; Bootstrap scales them down below 1200px | Matches at 1200px and up |
 | 1.4 | "On this page" column starts level with the `<h1>` | Starts level with the first section, below the `<h1>` row | Differs |
 | 1.4 | List links about 33px tall (6px 10px padding, 14px text) | 44px tall (`.small .lh-lg .py-2`), per DESIGN.md touch targets | Differs |
-| 1.4 | Active section highlighted, `aria-current="location"` | No active state yet | Pending 2.8 |
-| 1.4 | `.sticky-top` | `.sticky-xl-top`, top offset 0 | Offset pending 2.3 header |
+| 1.4 | Active section highlighted, `aria-current="location"` | Built in 2.8: `.bg-primary-subtle .text-primary-emphasis .fw-semibold` and `aria-current="location"` on the section in the top 40% of the viewport (`IntersectionObserver`), or the link just chosen | Matches |
+| 1.4 | `.sticky-top` | `.sticky-xl-top`, top offset 0; the site header isn't sticky, so no offset is needed | Matches |
 | 1.4 | Phone: full-width bordered "On this page" button with down chevron | Same; chevron points up when open; list closes after a link is chosen | Matches, plus behavior |
 | 1.5 | Header: type icon, type, id, status | `.card-header .bg-body-tertiary`; icon on `.bg-info`, id in `<code>`, status `.badge .bg-secondary-subtle .text-uppercase` | Matches |
 | 1.5 | Summary, Description, Acceptance criteria; side column with Component, Labels, Links | Same fields, as `<dl>` groups; empty optional fields are omitted | Matches |
@@ -235,6 +235,21 @@ Running list for 5.3 and a possible wireframe revision.
 | 1.13 | 16:9 `#1F1A2E` box with a white round "Play video: [title]" button | Until a video is ready: `.ratio-16x9 .text-bg-dark` box with a video icon and "Screen recording coming soon..."; then a native `<video controls>` named by `title`, with an English captions track | Differs (placeholder phase) |
 | 1.13 | Figcaption with Captions and "Read the transcript" links plus caption text | `figcaption.figure-caption` with projected content; captions come from the `<track>`, so a Captions link isn't needed | Differs slightly |
 | 1.14 | No demo screen | `/dev/components` (dev builds only): every Phase 1 component in a `TutorialLayoutComponent` page, no site header or side nav until Phase 2 | Added |
+| 2.1 | Foundations: "Set up Bootstrap and ng-bootstrap", "Manual a11y testing" | Adds "Automated testing" (3.3) between them | Differs |
+| 2.1 | Nav item badges: "Planned" (gray), "New" (`$primary`) | Each item has a `status` (`coming-soon` / `under-construction`) for page badges; no badges in the nav | Not built |
+| 2.3 | Header: brand link with a 36px `$primary` "a11y" mark and the site name, bottom border | `.navbar .border-bottom`; `.navbar-brand` with a `.bg-primary .rounded-2 .p-2` mark (hidden from assistive technology) and the site name | Matches |
+| 2.3 | Side nav column 240px wide on `#F7F5FC` with a right border | `.col-lg-3 .col-xxl-2 .bg-body-tertiary .border-end` (about 248px at 992px, 360px at 1440px, 233px at 1400px and up) | Differs (wider at `xl`) |
+| 2.3 | Footer inside `<main>`, under the page content: [Author name] · [Portfolio link] · [Last updated: date] | `<footer>` after `<main>` in the same column, so it's a `contentinfo` landmark; the three placeholders as a `.list-unstyled .d-flex` list without the "·" separators | Differs |
+| 2.4 | First Tab stop: "Skip to main content", `.visually-hidden-focusable` | Same; shown top left on `.bg-body` with a border when focused; moves focus to the page `<h1>` inside `<main>` (falls back to the `#main` link) | Matches, plus behavior |
+| 2.5 | Nav links 15px, 10px × 12px padding, body color; active: `#EDE9FE` background, `#4C1D95` semibold text, `aria-current="page"` | `.nav-pills .flex-column`, `.nav-link .small .lh-lg .py-2 .px-3` (14px, 44px tall), `.text-body` when inactive; active through `$nav-pills-link-active-bg: $primary-bg-subtle` and `$nav-pills-link-active-color: $primary-text-emphasis`, plus `.fw-semibold` and `aria-current="page"` | Matches (1px smaller text) |
+| 2.5 | Group labels: 12px uppercase bold secondary `<p>` | Same, and each group's list is named by its label (`aria-labelledby`) | Matches |
+| 2.6 | Phone header: 44px bordered menu button (`aria-label="Open navigation"`, `aria-expanded`), site name without the "a11y" mark | `.btn .btn-outline-secondary .p-2 .d-lg-none`, 44px, hamburger icon, same `aria-label` and `aria-expanded`, plus `ngbTooltip`; the "a11y" mark is hidden below `sm` (`.d-none .d-sm-inline-flex`, 2.10) and the site name can wrap (`.text-wrap`), so the header fits at 375px | Matches, plus tooltip |
+| 2.6 | Panel: 320px on `#F7F5FC`; header with `<h2>` "Navigation" and a 44px bordered Close button with an X icon | `NgbOffcanvas` `.offcanvas-start`, `$offcanvas-horizontal-width: 20rem`, `.bg-body-tertiary`; `.offcanvas-header .border-bottom` with `<h2>` "Navigation" (`.h5`) named as the dialog's label; Bootstrap `.btn-close .p-3` (48px, no border) named "Close navigation" | Differs slightly (Close button) |
+| 2.6 | Behavior note: focus moves to Close; Escape or Close dismisses and returns focus to the menu button; page behind is inert | Same, through `NgbOffcanvas`; choosing a link (or any navigation) also closes it and moves focus to the new page's `<h1>` | Matches, plus behavior |
+| 2.7 | 44px bordered icon link, code icon, `aria-label="View source code"`, `href="#"` | `.btn .btn-outline-secondary .text-body .p-2` link to the GitHub repository, same icon and `aria-label`, plus `ngbTooltip` | Matches, plus tooltip |
+| 2.7 | "Switch to dark theme" icon button beside the source link | Not built | Later (dark mode) |
+| 2.8 | Not shown | After each navigation (not the first page load), focus moves to the new page's `<h1>`, or to the heading of a `#fragment` target; new pages scroll to the top, Back restores the scroll position, fragment links scroll to their target, and choosing the same fragment link again scrolls again | Added, not visible |
+| 2.10 | Not shown | Playwright suite (`npm run e2e`) at 375px, 768px, and 1280px: axe with color contrast on every route and with panels open, no sideways scrolling, skip link, nav panel keyboard and focus behavior, route-change focus | Added, not visible |
 
 ## Open questions
 

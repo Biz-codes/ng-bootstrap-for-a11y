@@ -20,6 +20,13 @@ $h2-font-size: 1.875rem;
 $h3-font-size: 1.3125rem;
 $headings-font-weight: 700;
 
+// Nav pills
+$nav-pills-link-active-bg: $primary-bg-subtle;
+$nav-pills-link-active-color: $primary-text-emphasis;
+
+// Offcanvas
+$offcanvas-horizontal-width: 20rem;
+
 // Focus indicator
 // Bootstrap's default focus ring is $primary at 25% opacity, about 1.5:1 on
 // white, which fails WCAG 1.4.11 Non-text Contrast. Turn off Bootstrap's

@@ -27,10 +27,10 @@ describe('HomeComponent', () => {
     expect(harness.routeDebugElement?.componentInstance).toBeInstanceOf(HomeComponent);
   });
 
-  it('renders the site name as the only h1', () => {
+  it('renders "Home" as the only h1', () => {
     const headings = page().querySelectorAll('h1');
     expect(headings).toHaveLength(1);
-    expect(headings[0].textContent?.trim()).toBe(SITE_NAME);
+    expect(headings[0].textContent?.trim()).toBe('Home');
   });
 
   it('shows "Coming soon..."', () => {

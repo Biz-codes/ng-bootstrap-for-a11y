@@ -50,6 +50,13 @@
     [number]="3"
   >
     <p class="mb-0">[What you tested with, and that the results below are what you observed]</p>
+    <app-results-table
+      label="Manual testing results: before"
+      [headers]="beforeHeaders"
+      resultHeader="Result"
+      [rows]="beforeResults"
+    />
+    <app-video title="Manual testing: before">[Caption: what the video demonstrates]</app-video>
   </app-tutorial-section>
 
   <app-tutorial-section

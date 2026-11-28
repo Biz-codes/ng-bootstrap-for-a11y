@@ -1,16 +1,19 @@
 import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { adjacentNavItems, NavItem } from '../../nav-data';
+import { ResultsTableComponent } from '../../shared/components/results-table/results-table';
 import { TicketComponent } from '../../shared/components/ticket/ticket';
 import {
   TutorialLayoutComponent,
   TutorialLink,
 } from '../../shared/components/tutorial-layout/tutorial-layout';
 import { TutorialSectionComponent } from '../../shared/components/tutorial-section/tutorial-section';
+import { VideoComponent } from '../../shared/components/video/video';
 import { WorkingExampleComponent } from '../../shared/components/working-example/working-example';
 import { TUTORIAL_SECTIONS } from '../tutorial-sections';
 import { SOURCES as BEFORE_SOURCES } from './examples/before/sources.generated';
 import { ToolbarComponent as BeforeToolbarComponent } from './examples/before/toolbar';
+import { BEFORE_HEADERS, BEFORE_RESULTS } from './results';
 import { CRITERIA, NGB_LINKS, WCAG_LINKS } from './ticket';
 
 function toLink(item: NavItem | undefined): TutorialLink | undefined {
@@ -21,9 +24,11 @@ function toLink(item: NavItem | undefined): TutorialLink | undefined {
   selector: 'app-accessible-tooltips',
   imports: [
     NgComponentOutlet,
+    ResultsTableComponent,
     TicketComponent,
     TutorialLayoutComponent,
     TutorialSectionComponent,
+    VideoComponent,
     WorkingExampleComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -38,6 +43,8 @@ export class AccessibleTooltipsComponent {
   protected readonly wcagLinks = WCAG_LINKS;
   protected readonly beforeToolbar = BeforeToolbarComponent;
   protected readonly beforeSources = BEFORE_SOURCES;
+  protected readonly beforeHeaders = BEFORE_HEADERS;
+  protected readonly beforeResults = BEFORE_RESULTS;
   protected readonly previous = computed(() =>
     toLink(adjacentNavItems(this.navItem().path).previous),
   );

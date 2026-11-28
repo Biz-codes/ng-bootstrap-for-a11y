@@ -130,7 +130,7 @@ One commit per component, in table order:
 
 ### Phase 2: App shell
 
-- [ ] 2.1 Nav data file: groups (Overview, Foundations, Refactors), routes, titles, status
+- [x] 2.1 Nav data file: groups (Overview, Foundations, Refactors), routes, titles, status
 - [ ] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
 - [ ] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
 - [ ] 2.4 Skip link to `<main>`
@@ -235,6 +235,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 1.13 | 16:9 `#1F1A2E` box with a white round "Play video: [title]" button | Until a video is ready: `.ratio-16x9 .text-bg-dark` box with a video icon and "Screen recording coming soon..."; then a native `<video controls>` named by `title`, with an English captions track | Differs (placeholder phase) |
 | 1.13 | Figcaption with Captions and "Read the transcript" links plus caption text | `figcaption.figure-caption` with projected content; captions come from the `<track>`, so a Captions link isn't needed | Differs slightly |
 | 1.14 | No demo screen | `/dev/components` (dev builds only): every Phase 1 component in a `TutorialLayoutComponent` page, no site header or side nav until Phase 2 | Added |
+| 2.1 | Foundations: "Set up Bootstrap and ng-bootstrap", "Manual a11y testing" | Adds "Automated testing" (3.3) between them | Differs |
+| 2.1 | Nav item badges: "Planned" (gray), "New" (`$primary`) | Each item has a `status` (`coming-soon` / `under-construction`) for page badges; no badges in the nav | Not built |
 
 ## Open questions
 

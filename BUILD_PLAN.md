@@ -138,7 +138,7 @@ One commit per component, in table order:
 - [x] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
 - [x] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
 - [x] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
-- [ ] 2.9 Not found page
+- [x] 2.9 Not found page
 - [ ] 2.10 Tests: shell renders, skip link, offcanvas open/close and focus return, axe on each breakpoint
 
 ### Phase 3: Overview pages

@@ -22,4 +22,12 @@ const devRoutes: Routes =
       ]
     : [];
 
-export const routes: Routes = [...pageRoutes, ...devRoutes];
+const notFoundRoute: Routes = [
+  {
+    path: '**',
+    title: 'Page not found',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFoundComponent),
+  },
+];
+
+export const routes: Routes = [...pageRoutes, ...devRoutes, ...notFoundRoute];

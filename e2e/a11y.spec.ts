@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, Page, test } from '@playwright/test';
 
 const pages = [
   '/',
@@ -16,6 +16,12 @@ const pages = [
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'];
 
+const brokenExample = '[data-a11y-example="before"]';
+
+function axe(page: Page) {
+  return new AxeBuilder({ page }).withTags(tags).exclude(brokenExample).analyze();
+}
+
 function format(violations: Awaited<ReturnType<AxeBuilder['analyze']>>['violations']): string {
   return violations
     .map(
@@ -30,7 +36,7 @@ for (const path of pages) {
   test(`${path} has no axe violations`, async ({ page }) => {
     await page.goto(path);
     await expect(page.locator('main h1')).toBeVisible();
-    const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
+    const { violations } = await axe(page);
     expect(violations, format(violations)).toEqual([]);
   });
 }
@@ -53,7 +59,7 @@ test('the component demo has no axe violations with every panel open', async ({ 
   await page.getByRole('button', { name: 'Watch out: [Common mistake]' }).click();
   await expect(page.locator('ngb-popover-window')).toBeVisible();
 
-  const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
+  const { violations } = await axe(page);
   expect(violations, format(violations)).toEqual([]);
 });
 
@@ -62,6 +68,6 @@ test('the open navigation panel has no axe violations', async ({ page }, testInf
   await page.goto('/about');
   await page.getByRole('button', { name: 'Open navigation' }).click();
   await expect(page.getByRole('dialog', { name: 'Navigation' })).toBeVisible();
-  const { violations } = await new AxeBuilder({ page }).withTags(tags).analyze();
+  const { violations } = await axe(page);
   expect(violations, format(violations)).toEqual([]);
 });

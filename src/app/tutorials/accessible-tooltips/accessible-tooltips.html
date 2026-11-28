@@ -37,6 +37,11 @@
     [number]="2"
   >
     <p class="mb-0">[Where this code comes from and what it is meant to do]</p>
+    <app-working-example label="Live example · Before" [files]="beforeSources">
+      <div data-a11y-example="before">
+        <ng-container *ngComponentOutlet="beforeToolbar" />
+      </div>
+    </app-working-example>
   </app-tutorial-section>
 
   <app-tutorial-section

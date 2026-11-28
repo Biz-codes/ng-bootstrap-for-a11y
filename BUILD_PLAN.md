@@ -136,7 +136,7 @@ One commit per component, in table order:
 - [x] 2.4 Skip link to `<main>`
 - [x] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file
 - [x] 2.6 Below `lg`: `SideNavComponent` in `NgbOffcanvas`, with an "Open navigation" button in `HeaderComponent`
-- [ ] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
+- [x] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
 - [ ] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
 - [ ] 2.9 Not found page
 - [ ] 2.10 Tests: shell renders, skip link, offcanvas open/close and focus return, axe on each breakpoint
@@ -246,6 +246,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 2.6 | Phone header: 44px bordered menu button (`aria-label="Open navigation"`, `aria-expanded`), site name without the "a11y" mark | `.btn .btn-outline-secondary .p-2 .d-lg-none`, 44px, hamburger icon, same `aria-label` and `aria-expanded`, plus `ngbTooltip`; the "a11y" mark stays at every width | Matches, plus tooltip; mark differs |
 | 2.6 | Panel: 320px on `#F7F5FC`; header with `<h2>` "Navigation" and a 44px bordered Close button with an X icon | `NgbOffcanvas` `.offcanvas-start`, `$offcanvas-horizontal-width: 20rem`, `.bg-body-tertiary`; `.offcanvas-header .border-bottom` with `<h2>` "Navigation" (`.h5`) named as the dialog's label; Bootstrap `.btn-close .p-3` (48px, no border) named "Close navigation" | Differs slightly (Close button) |
 | 2.6 | Behavior note: focus moves to Close; Escape or Close dismisses and returns focus to the menu button; page behind is inert | Same, through `NgbOffcanvas`; choosing a link (or any navigation) also closes it and moves focus to the new page's `<h1>` | Matches, plus behavior |
+| 2.7 | 44px bordered icon link, code icon, `aria-label="View source code"`, `href="#"` | `.btn .btn-outline-secondary .text-body .p-2` link to the GitHub repository, same icon and `aria-label`, plus `ngbTooltip` | Matches, plus tooltip |
+| 2.7 | "Switch to dark theme" icon button beside the source link | Not built | Later (dark mode) |
 
 ## Open questions
 

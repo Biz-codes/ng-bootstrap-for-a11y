@@ -4,7 +4,7 @@ import { provideRouter, Router } from '@angular/router';
 import { NgbConfig } from '@ng-bootstrap/ng-bootstrap';
 import { expectNoAxeViolations } from '../../../testing/axe';
 import { NAV_ITEMS } from '../../nav-data';
-import { HeaderComponent } from './header';
+import { HeaderComponent, SOURCE_URL } from './header';
 
 @Component({
   imports: [HeaderComponent],
@@ -105,6 +105,47 @@ describe('HeaderComponent', () => {
     it('starts with aria-expanded="false"', () => {
       expect(openButton().getAttribute('aria-expanded')).toBe('false');
       expect(panel()).toBeNull();
+    });
+  });
+
+  describe('source link', () => {
+    const sourceLink = () =>
+      element.querySelector<HTMLAnchorElement>('a[aria-label="View source code"]')!;
+
+    it('is an icon-only link to the repository, named "View source code"', () => {
+      expect(sourceLink().getAttribute('href')).toBe(SOURCE_URL);
+      expect(sourceLink().textContent?.trim()).toBe('');
+      const svg = sourceLink().querySelector('svg')!;
+      expect(svg.getAttribute('aria-hidden')).toBe('true');
+      expect(svg.getAttribute('focusable')).toBe('false');
+    });
+
+    it('is shown at every width', () => {
+      expect(sourceLink().className).not.toMatch(/d-(\w+-)?none/);
+    });
+
+    it('shows a matching tooltip on hover and on keyboard focus', async () => {
+      sourceLink().dispatchEvent(new Event('mouseenter'));
+      await render();
+      expect(document.querySelector('ngb-tooltip-window')?.textContent?.trim()).toBe(
+        'View source code',
+      );
+      sourceLink().dispatchEvent(new Event('mouseleave'));
+      await render();
+      expect(document.querySelector('ngb-tooltip-window')).toBeNull();
+
+      sourceLink().dispatchEvent(new FocusEvent('focusin'));
+      await render();
+      expect(document.querySelector('ngb-tooltip-window')?.textContent?.trim()).toBe(
+        'View source code',
+      );
+    });
+
+    it('describes itself with the tooltip while it is open', async () => {
+      sourceLink().dispatchEvent(new Event('mouseenter'));
+      await render();
+      const tooltip = document.querySelector('ngb-tooltip-window')!;
+      expect(sourceLink().getAttribute('aria-describedby')).toBe(tooltip.id);
     });
   });
 

@@ -14,6 +14,8 @@ import { SITE_NAME } from '../../site-title-strategy';
 import { MainFocusService } from '../main-focus';
 import { SideNavComponent } from '../side-nav/side-nav';
 
+export const SOURCE_URL = 'https://github.com/Biz-codes/ng-bootstrap-for-a11y';
+
 let nextId = 0;
 
 @Component({
@@ -24,6 +26,7 @@ let nextId = 0;
 })
 export class HeaderComponent {
   protected readonly siteName = SITE_NAME;
+  protected readonly sourceUrl = SOURCE_URL;
   protected readonly navTitleId = `site-nav-panel-title-${nextId++}`;
   protected readonly navOpen = signal(false);
 

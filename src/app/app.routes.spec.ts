@@ -33,10 +33,12 @@ describe('app routes', () => {
         await harness.navigateByUrl(`/${item.path}`);
       });
 
-      it(`renders "${item.title}" as the h1`, () => {
+      const heading = item.path === '' ? SITE_NAME : item.title;
+
+      it(`renders "${heading}" as the h1`, () => {
         const headings = harness.routeNativeElement!.querySelectorAll('h1');
         expect(headings).toHaveLength(1);
-        expect(headings[0].textContent?.trim()).toBe(item.title);
+        expect(headings[0].textContent?.trim()).toBe(heading);
       });
 
       it('sets the document title to the page title and site name', () => {

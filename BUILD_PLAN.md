@@ -143,7 +143,7 @@ One commit per component, in table order:
 
 ### Phase 3: Overview pages
 
-- [ ] 3.1 Home: heading plus "Coming soon..."
+- [x] 3.1 Home: heading plus "Coming soon..."
 - [ ] 3.2 About this project, How tutorials work, Writing conventions: heading plus placeholders
 - [ ] 3.3 Automated Testing: axe included
 - [ ] 3.4 Manual Testing, with outline for keyboard navigation, screen reader, developer tools, etc.
@@ -250,6 +250,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 2.7 | "Switch to dark theme" icon button beside the source link | Not built | Later (dark mode) |
 | 2.8 | Not shown | After each navigation (not the first page load), focus moves to the new page's `<h1>`, or to the heading of a `#fragment` target; new pages scroll to the top, Back restores the scroll position, fragment links scroll to their target, and choosing the same fragment link again scrolls again | Added, not visible |
 | 2.10 | Not shown | Playwright suite (`npm run e2e`) at 375px, 768px, and 1280px: axe with color contrast on every route and with panels open, no sideways scrolling, skip link, nav panel keyboard and focus behavior, route-change focus | Added, not visible |
+| 3.1 | "Documentation" eyebrow badge, `<h1>` "ng-bootstrap for a11y", lead outline, two buttons, About, How each tutorial works cards, Tutorials cards | `<h1>` "ng-bootstrap for a11y" with the Coming soon status badge, then a `.lead` "Coming soon..." | Placeholder for now |
 
 ## Open questions
 

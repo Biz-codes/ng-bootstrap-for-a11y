@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 import { NgbConfig } from '@ng-bootstrap/ng-bootstrap';
 import { expectNoAxeViolations } from '../testing/axe';
 import { App } from './app';
+import { SITE_NAME } from './site-title-strategy';
 
 describe('App', () => {
   async function renderApp() {
@@ -55,7 +56,7 @@ describe('App', () => {
   it('renders the routed page inside main', async () => {
     const element = await renderAt('/');
     const main = element.querySelector('main')!;
-    expect(main.querySelector('h1')?.textContent?.trim()).toBe('Home');
+    expect(main.querySelector('h1')?.textContent?.trim()).toBe(SITE_NAME);
   });
 
   it('has no axe violations on the home page, with landmark rules on', async () => {

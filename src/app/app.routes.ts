@@ -17,6 +17,10 @@ const pageComponents: Partial<Record<string, () => Promise<Type<unknown>>>> = {
     import('./pages/automated-testing/automated-testing').then((m) => m.AutomatedTestingComponent),
   'foundations/manual-testing': () =>
     import('./pages/manual-testing/manual-testing').then((m) => m.ManualTestingComponent),
+  'refactors/accessible-tooltips': () =>
+    import('./tutorials/accessible-tooltips/accessible-tooltips').then(
+      (m) => m.AccessibleTooltipsComponent,
+    ),
 };
 
 const placeholder = () =>

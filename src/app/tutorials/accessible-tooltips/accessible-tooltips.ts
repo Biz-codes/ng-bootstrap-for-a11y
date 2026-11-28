@@ -1,6 +1,7 @@
 import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { adjacentNavItems, NavItem } from '../../nav-data';
+import { CalloutComponent } from '../../shared/components/callout/callout';
 import { ResultsTableComponent } from '../../shared/components/results-table/results-table';
 import { TicketComponent } from '../../shared/components/ticket/ticket';
 import {
@@ -23,6 +24,7 @@ function toLink(item: NavItem | undefined): TutorialLink | undefined {
 @Component({
   selector: 'app-accessible-tooltips',
   imports: [
+    CalloutComponent,
     NgComponentOutlet,
     ResultsTableComponent,
     TicketComponent,

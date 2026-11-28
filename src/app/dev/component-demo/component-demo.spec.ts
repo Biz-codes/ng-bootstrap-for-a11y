@@ -57,7 +57,13 @@ describe('ComponentDemoComponent', () => {
     const text = (selector: string) =>
       Array.from(element.querySelectorAll(selector)).map((node) => node.textContent?.trim());
     expect(text('section app-status-badge')).toEqual(['Coming soon', 'Under construction']);
-    expect(text('app-callout strong')).toEqual(['Note:', 'Tip:', 'You should now see:']);
+    expect(text('app-callout strong')).toEqual([
+      'Note:',
+      'Tip:',
+      'You should now see:',
+      'In the box',
+      'You still add',
+    ]);
     expect(text('section > div > app-pass-fail')).toEqual(['Pass', 'Fail']);
   });
 

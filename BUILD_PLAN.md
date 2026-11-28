@@ -105,7 +105,7 @@ Standalone components in `src/app/shared/components/`, each with its own spec (k
 | 1.6 | `CodeViewerComponent` | `app-code-viewer` | `ngbCollapse` "View code" toggle, `ngbNav` file tabs, "Copy code" button, highlight.js (4.5:1 theme), sideways scroll | `files`: `{ name, language, code }[]` |
 | 1.7 | `WorkingExampleComponent` | `app-working-example` | Bordered frame on `$body-tertiary-bg`, with `CodeViewerComponent` below | `label`, `files`; projected live demo |
 | 1.8 | `WatchOutComponent` | `app-watch-out` | `.btn-warning .rounded-pill` with text label, `ngbPopover` | `title`; projected popover content |
-| 1.9 | `CalloutComponent` | `app-callout` | `.alert-primary` / `.alert-info` / `.alert-success` | `type`: `note` \| `tip` \| `result`; projected content |
+| 1.9 | `CalloutComponent` | `app-callout` | `.alert-primary` / `.alert-info` / `.alert-success` / `.alert-warning` | `type`: `note` \| `tip` \| `result` \| `in-the-box` \| `still-add` (4.6); projected content |
 | 1.10 | `PassFailBadgeComponent` | `app-pass-fail` | `.badge` with icon and word | `result`: `pass` \| `fail` |
 | 1.11 | `ResultsTableComponent` | `app-results-table` | `.table` in `.table-responsive`, `PassFailBadgeComponent` | `label` (visually hidden caption), `headers`, `resultHeader`, `rows` (`{ cells, result }[]`) |
 | 1.12 | `ScreenshotComponent` | `app-screenshot` | `figure.figure`, numbered callouts | `src` (optional; placeholder until set), `alt` (`[Alt text: …]` until filled), `callouts` (`{ x, y }[]` in %); projected caption |
@@ -159,7 +159,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 4.3 "Before" example component: icon-only buttons with no accessible name or tooltip
 - [x] 4.4 Section 2, Current implementation: `WorkingExampleComponent` with the "before" example and its source files as `files`
 - [x] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
-- [ ] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"
+- [x] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"
 - [ ] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
 - [ ] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
 - [ ] 4.9 Section 6, Final implementation: `WorkingExampleComponent` with the "after" example and its source files as `files`
@@ -263,6 +263,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.3–4.4 | Edit, delete, and share icon buttons | Same three icons, as a real component rendered in the live example | Matches |
 | 4.5 | Rows named "Keyboard", "Screen reader" (NVDA + Firefox, VoiceOver + Safari), "Hover and focus", with tools and WCAG numbers filled in | Four rows of "[Test]", "[Tool]", "[Observed result]", "[WCAG criterion]", each marked Fail | Differs |
 | 4.5 | Screenshot placeholder ("[Screenshot: screen reader speech output for the toolbar]") with a caption | `VideoComponent` placeholder ("Screen recording coming soon...") with a caption placeholder, as the plan specifies | Differs |
+| 4.6 | "In the box" and "You still add" cards (`.card .border-info-subtle` / `.border-warning-subtle`) with a check or plus icon on each list item | Two new `CalloutComponent` types, `in-the-box` (`.alert-info`, box icon) and `still-add` (`.alert-warning`, plus icon), side by side from `md`; one icon beside the label, plain bullets on the items | Differs |
 
 ## Open questions
 

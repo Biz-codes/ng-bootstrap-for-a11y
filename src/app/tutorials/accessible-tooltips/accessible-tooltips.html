@@ -65,6 +65,25 @@
     [number]="4"
   >
     <p class="mb-0">[What adding the directive with no options changes, and how you checked]</p>
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+      <div class="col">
+        <app-callout type="in-the-box" class="h-100">
+          <ul class="d-flex flex-column gap-2 ps-3 mb-0">
+            <li>[Default behavior 1, linked to the API docs]</li>
+            <li>[Default behavior 2, and how you verified it]</li>
+            <li>[Default behavior 3]</li>
+          </ul>
+        </app-callout>
+      </div>
+      <div class="col">
+        <app-callout type="still-add" class="h-100">
+          <ul class="d-flex flex-column gap-2 ps-3 mb-0">
+            <li>[What the directive does not do for you, e.g. the accessible name]</li>
+            <li>[Anything else the defaults leave out]</li>
+          </ul>
+        </app-callout>
+      </div>
+    </div>
   </app-tutorial-section>
 
   <app-tutorial-section

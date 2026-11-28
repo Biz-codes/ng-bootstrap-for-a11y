@@ -76,6 +76,54 @@ describe('AccessibleTooltipsComponent', () => {
     });
   });
 
+  describe('section 1, the ticket', () => {
+    const ticket = () => page.element.querySelector('#ticket app-ticket')!;
+
+    it('shows ticket A11Y-1 for the Toolbar component', () => {
+      expect(ticket().querySelector('article')?.getAttribute('aria-label')).toBe('Ticket A11Y-1');
+      expect(textOf(ticket())).toContain('Toolbar');
+    });
+
+    it('holds placeholders for the summary and description', () => {
+      const text = textOf(ticket());
+      expect(text).toContain('[One line: the user-facing problem, not the fix]');
+      expect(text).toContain('[User story: As a [user], I want [goal] so that [benefit]]');
+      expect(text).toContain('[Context: where the toolbar lives and how it is used]');
+    });
+
+    it('lists four placeholder acceptance criteria, AC1 to AC4', () => {
+      const criteria = [...ticket().querySelectorAll('.list-group-item')].map(textOf);
+      expect(criteria).toEqual([1, 2, 3, 4].map((n) => `AC${n} [Acceptance criterion]`));
+    });
+
+    it('links to the real ng-bootstrap and WCAG pages', () => {
+      const links = [...ticket().querySelectorAll('a')].map((link) => [
+        textOf(link),
+        link.getAttribute('href'),
+      ]);
+      expect(links).toEqual([
+        [
+          'ng-bootstrap: Tooltip examples',
+          'https://ng-bootstrap.github.io/#/components/tooltip/examples',
+        ],
+        ['ng-bootstrap: NgbTooltip API', 'https://ng-bootstrap.github.io/#/components/tooltip/api'],
+        [
+          'WCAG 1.1.1 Non-text Content',
+          'https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html',
+        ],
+        [
+          'WCAG 1.4.13 Content on Hover or Focus',
+          'https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html',
+        ],
+        ['WCAG 2.1.1 Keyboard', 'https://www.w3.org/WAI/WCAG22/Understanding/keyboard.html'],
+        [
+          'WCAG 4.1.2 Name, Role, Value',
+          'https://www.w3.org/WAI/WCAG22/Understanding/name-role-value.html',
+        ],
+      ]);
+    });
+  });
+
   it('has no axe violations', async () => {
     await expectNoAxeViolations(page.element);
   });

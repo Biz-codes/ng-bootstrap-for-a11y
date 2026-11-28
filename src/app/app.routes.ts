@@ -4,6 +4,15 @@ import { NAV_ITEMS } from './nav-data';
 
 const pageComponents: Partial<Record<string, () => Promise<Type<unknown>>>> = {
   '': () => import('./pages/home/home').then((m) => m.HomeComponent),
+  about: () => import('./pages/about/about').then((m) => m.AboutComponent),
+  'how-tutorials-work': () =>
+    import('./pages/how-tutorials-work/how-tutorials-work').then(
+      (m) => m.HowTutorialsWorkComponent,
+    ),
+  'writing-conventions': () =>
+    import('./pages/writing-conventions/writing-conventions').then(
+      (m) => m.WritingConventionsComponent,
+    ),
 };
 
 const placeholder = () =>

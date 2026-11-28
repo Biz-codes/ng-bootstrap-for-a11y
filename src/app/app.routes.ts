@@ -1,4 +1,14 @@
 import { Routes } from '@angular/router';
+import { NAV_ITEMS } from './nav-data';
+
+const pageRoutes: Routes = NAV_ITEMS.map((item) => ({
+  path: item.path,
+  pathMatch: 'full',
+  title: item.title,
+  data: { navItem: item },
+  loadComponent: () =>
+    import('./pages/page-placeholder/page-placeholder').then((m) => m.PagePlaceholderComponent),
+}));
 
 const devRoutes: Routes =
   typeof ngDevMode === 'undefined' || ngDevMode
@@ -12,4 +22,4 @@ const devRoutes: Routes =
       ]
     : [];
 
-export const routes: Routes = [...devRoutes];
+export const routes: Routes = [...pageRoutes, ...devRoutes];

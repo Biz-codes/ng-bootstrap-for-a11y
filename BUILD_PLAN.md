@@ -131,7 +131,7 @@ One commit per component, in table order:
 ### Phase 2: App shell
 
 - [x] 2.1 Nav data file: groups (Overview, Foundations, Refactors), routes, titles, status
-- [ ] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
+- [x] 2.2 Routes for every nav item, with page titles through a `TitleStrategy`; keep the 1.14 demo route dev-only
 - [ ] 2.3 Layout components in `src/app/layout/`: `HeaderComponent`, `SideNavComponent`, `FooterComponent`, with `<main>` in `App`
 - [ ] 2.4 Skip link to `<main>`
 - [ ] 2.5 `SideNavComponent`: `.nav-pills .flex-column`, `routerLinkActive`, `aria-current="page"`, built from the nav data file

@@ -5,9 +5,10 @@
       class="btn btn-outline-secondary text-body d-lg-none p-2"
       aria-label="Open navigation"
       ngbTooltip="Open navigation"
+      #menuTooltip="ngbTooltip"
       placement="bottom"
       [attr.aria-expanded]="navOpen()"
-      (click)="openNav(navPanel)"
+      (click)="menuTooltip.close(false); openNav(navPanel)"
     >
       <svg
         class="d-block"
@@ -28,10 +29,10 @@
     </button>
     <a
       routerLink="/"
-      class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold me-auto py-0"
+      class="navbar-brand d-inline-flex align-items-center gap-2 fw-bold text-wrap me-auto py-0"
     >
       <span
-        class="d-inline-flex align-items-center justify-content-center rounded-2 bg-primary text-white small fw-bold p-2"
+        class="d-none d-sm-inline-flex align-items-center justify-content-center rounded-2 bg-primary text-white small fw-bold p-2"
         aria-hidden="true"
         >a11y</span
       >

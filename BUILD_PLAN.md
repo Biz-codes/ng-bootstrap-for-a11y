@@ -139,7 +139,7 @@ One commit per component, in table order:
 - [x] 2.7 `HeaderComponent` source link icon button with `aria-label` and `ngbTooltip`
 - [x] 2.8 Focus and scroll on route change: move focus to the page `<h1>`, scroll to top, support `#anchor` links (including links from `OnThisPageComponent`)
 - [x] 2.9 Not found page
-- [ ] 2.10 Tests: shell renders, skip link, offcanvas open/close and focus return, axe on each breakpoint
+- [x] 2.10 Tests: shell renders, skip link, offcanvas open/close and focus return, axe on each breakpoint
 
 ### Phase 3: Overview pages
 
@@ -243,12 +243,13 @@ Running list for 5.3 and a possible wireframe revision.
 | 2.4 | First Tab stop: "Skip to main content", `.visually-hidden-focusable` | Same; shown top left on `.bg-body` with a border when focused; moves focus to the page `<h1>` inside `<main>` (falls back to the `#main` link) | Matches, plus behavior |
 | 2.5 | Nav links 15px, 10px × 12px padding, body color; active: `#EDE9FE` background, `#4C1D95` semibold text, `aria-current="page"` | `.nav-pills .flex-column`, `.nav-link .small .lh-lg .py-2 .px-3` (14px, 44px tall), `.text-body` when inactive; active through `$nav-pills-link-active-bg: $primary-bg-subtle` and `$nav-pills-link-active-color: $primary-text-emphasis`, plus `.fw-semibold` and `aria-current="page"` | Matches (1px smaller text) |
 | 2.5 | Group labels: 12px uppercase bold secondary `<p>` | Same, and each group's list is named by its label (`aria-labelledby`) | Matches |
-| 2.6 | Phone header: 44px bordered menu button (`aria-label="Open navigation"`, `aria-expanded`), site name without the "a11y" mark | `.btn .btn-outline-secondary .p-2 .d-lg-none`, 44px, hamburger icon, same `aria-label` and `aria-expanded`, plus `ngbTooltip`; the "a11y" mark stays at every width | Matches, plus tooltip; mark differs |
+| 2.6 | Phone header: 44px bordered menu button (`aria-label="Open navigation"`, `aria-expanded`), site name without the "a11y" mark | `.btn .btn-outline-secondary .p-2 .d-lg-none`, 44px, hamburger icon, same `aria-label` and `aria-expanded`, plus `ngbTooltip`; the "a11y" mark is hidden below `sm` (`.d-none .d-sm-inline-flex`, 2.10) and the site name can wrap (`.text-wrap`), so the header fits at 375px | Matches, plus tooltip |
 | 2.6 | Panel: 320px on `#F7F5FC`; header with `<h2>` "Navigation" and a 44px bordered Close button with an X icon | `NgbOffcanvas` `.offcanvas-start`, `$offcanvas-horizontal-width: 20rem`, `.bg-body-tertiary`; `.offcanvas-header .border-bottom` with `<h2>` "Navigation" (`.h5`) named as the dialog's label; Bootstrap `.btn-close .p-3` (48px, no border) named "Close navigation" | Differs slightly (Close button) |
 | 2.6 | Behavior note: focus moves to Close; Escape or Close dismisses and returns focus to the menu button; page behind is inert | Same, through `NgbOffcanvas`; choosing a link (or any navigation) also closes it and moves focus to the new page's `<h1>` | Matches, plus behavior |
 | 2.7 | 44px bordered icon link, code icon, `aria-label="View source code"`, `href="#"` | `.btn .btn-outline-secondary .text-body .p-2` link to the GitHub repository, same icon and `aria-label`, plus `ngbTooltip` | Matches, plus tooltip |
 | 2.7 | "Switch to dark theme" icon button beside the source link | Not built | Later (dark mode) |
 | 2.8 | Not shown | After each navigation (not the first page load), focus moves to the new page's `<h1>`, or to the heading of a `#fragment` target; new pages scroll to the top, Back restores the scroll position, fragment links scroll to their target, and choosing the same fragment link again scrolls again | Added, not visible |
+| 2.10 | Not shown | Playwright suite (`npm run e2e`) at 375px, 768px, and 1280px: axe with color contrast on every route and with panels open, no sideways scrolling, skip link, nav panel keyboard and focus behavior, route-change focus | Added, not visible |
 
 ## Open questions
 

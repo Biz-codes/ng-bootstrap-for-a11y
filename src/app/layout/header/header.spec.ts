@@ -181,6 +181,21 @@ describe('HeaderComponent', () => {
       expect(document.activeElement).toBe(openButton());
     });
 
+    it('closes the menu tooltip first, so it cannot swallow Escape in the panel', async () => {
+      openButton().focus();
+      openButton().dispatchEvent(new FocusEvent('focusin'));
+      await render();
+      expect(document.querySelector('ngb-tooltip-window')).not.toBeNull();
+      openButton().click();
+      await render();
+      expect(document.querySelector('ngb-tooltip-window')).toBeNull();
+      panel()!.dispatchEvent(
+        new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }),
+      );
+      await settle();
+      expect(panel()).toBeNull();
+    });
+
     it('closes on Escape and returns focus to the open button', async () => {
       await openPanel();
       panel()!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));

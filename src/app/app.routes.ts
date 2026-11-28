@@ -13,6 +13,8 @@ const pageComponents: Partial<Record<string, () => Promise<Type<unknown>>>> = {
     import('./pages/writing-conventions/writing-conventions').then(
       (m) => m.WritingConventionsComponent,
     ),
+  'foundations/automated-testing': () =>
+    import('./pages/automated-testing/automated-testing').then((m) => m.AutomatedTestingComponent),
 };
 
 const placeholder = () =>

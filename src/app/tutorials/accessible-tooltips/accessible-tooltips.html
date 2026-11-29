@@ -1,8 +1,8 @@
 <app-tutorial-layout
   [title]="navItem().title"
   [status]="navItem().status"
-  [previous]="previous()"
-  [next]="next()"
+  [previous]="links().previous"
+  [next]="links().next"
 >
   <div class="d-flex flex-column gap-3">
     <p class="small text-body-secondary mb-0">

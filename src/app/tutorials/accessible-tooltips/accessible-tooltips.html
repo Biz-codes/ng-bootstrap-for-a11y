@@ -188,5 +188,38 @@
     [heading]="sections.testingAfter.heading"
     [number]="8"
   >
+    <app-results-table
+      label="Manual testing results: after"
+      [headers]="afterHeaders"
+      resultHeader="Result"
+      [rows]="afterResults"
+    />
+    <app-video title="Manual testing: after">[Caption: what the video demonstrates]</app-video>
+    <div class="alert alert-success mb-0">
+      <p class="fw-bold mb-2">Acceptance criteria met</p>
+      <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+        @for (criterion of criteria; track criterion.id) {
+          <li
+            class="badge rounded-pill bg-body text-success-emphasis border border-success-subtle d-inline-flex align-items-center gap-1"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            {{ criterion.id }}
+          </li>
+        }
+      </ul>
+    </div>
   </app-tutorial-section>
 </app-tutorial-layout>

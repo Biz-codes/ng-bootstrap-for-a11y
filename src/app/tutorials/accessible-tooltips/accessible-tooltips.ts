@@ -1,19 +1,17 @@
 import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
-import { adjacentNavItems, NavItem } from '../../nav-data';
+import { NavItem } from '../../nav-data';
 import { CalloutComponent } from '../../shared/components/callout/callout';
 import { CodeFile, CodeViewerComponent } from '../../shared/components/code-viewer/code-viewer';
 import { ResultsTableComponent } from '../../shared/components/results-table/results-table';
 import { ScreenshotComponent } from '../../shared/components/screenshot/screenshot';
 import { TicketComponent } from '../../shared/components/ticket/ticket';
-import {
-  TutorialLayoutComponent,
-  TutorialLink,
-} from '../../shared/components/tutorial-layout/tutorial-layout';
+import { TutorialLayoutComponent } from '../../shared/components/tutorial-layout/tutorial-layout';
 import { TutorialSectionComponent } from '../../shared/components/tutorial-section/tutorial-section';
 import { VideoComponent } from '../../shared/components/video/video';
 import { WatchOutComponent } from '../../shared/components/watch-out/watch-out';
 import { WorkingExampleComponent } from '../../shared/components/working-example/working-example';
+import { tutorialLinks } from '../tutorial-links';
 import { TUTORIAL_SECTIONS } from '../tutorial-sections';
 import { SOURCES as AFTER_SOURCES } from './examples/after/sources.generated';
 import { ToolbarComponent as AfterToolbarComponent } from './examples/after/toolbar';
@@ -29,10 +27,6 @@ function isSpec(file: CodeFile): boolean {
 
 function testNamesIn(code: string): string[] {
   return [...code.matchAll(/\bit\('((?:[^'\\]|\\.)*)'/g)].map((match) => match[1]);
-}
-
-function toLink(item: NavItem | undefined): TutorialLink | undefined {
-  return item && { title: item.title, link: `/${item.path}` };
 }
 
 @Component({
@@ -73,8 +67,5 @@ export class AccessibleTooltipsComponent {
   protected readonly afterHeaders = AFTER_HEADERS;
   protected readonly afterResults = AFTER_RESULTS;
   protected readonly screenshotCallouts = SCREENSHOT_CALLOUTS;
-  protected readonly previous = computed(() =>
-    toLink(adjacentNavItems(this.navItem().path).previous),
-  );
-  protected readonly next = computed(() => toLink(adjacentNavItems(this.navItem().path).next));
+  protected readonly links = computed(() => tutorialLinks(this.navItem().path));
 }

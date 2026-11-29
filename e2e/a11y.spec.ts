@@ -63,6 +63,30 @@ test('the component demo has no axe violations with every panel open', async ({ 
   expect(violations, format(violations)).toEqual([]);
 });
 
+test('tutorial 1 has no axe violations with code, Watch out, and a tooltip open', async ({
+  page,
+}) => {
+  await page.goto('/refactors/accessible-tooltips');
+  await expect(page.locator('main h1')).toBeVisible();
+
+  for (const viewer of await page.locator('app-working-example app-code-viewer').all()) {
+    await viewer.getByRole('button', { name: 'View code' }).click();
+    await expect(viewer.getByRole('button', { name: 'Hide code' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+  }
+  await page.getByRole('button', { name: 'Watch out: [The mistake, in 6 words or fewer]' }).click();
+  await expect(page.locator('ngb-popover-window')).toBeVisible();
+
+  const edit = page.locator('#final-implementation').getByRole('button', { name: 'Edit' });
+  await edit.focus();
+  await expect(page.getByRole('tooltip', { name: 'Edit' })).toBeVisible();
+
+  const { violations } = await axe(page);
+  expect(violations, format(violations)).toEqual([]);
+});
+
 test('the open navigation panel has no axe violations', async ({ page }, testInfo) => {
   test.skip(testInfo.project.name === 'desktop', 'The panel is only used below lg');
   await page.goto('/about');

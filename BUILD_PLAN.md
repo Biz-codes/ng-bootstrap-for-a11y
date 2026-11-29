@@ -163,7 +163,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
 - [x] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
 - [x] 4.9 Section 6, Final implementation: `WorkingExampleComponent` with the "after" example and its source files as `files`
-- [ ] 4.10 Section 7, Automated tests: real, passing specs for the "after" example, shown in `CodeViewerComponent`
+- [x] 4.10 Section 7, Automated tests: real, passing specs for the "after" example, shown in `CodeViewerComponent`
 - [ ] 4.11 Section 8, Manual testing (after): `ResultsTableComponent` with placeholder rows, `VideoComponent`
 - [ ] 4.12 Tutorials 2 and 3: pages from `TutorialLayoutComponent`, placeholder sections, status badges
 
@@ -267,6 +267,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.7 | Steps with a filled number circle, code blocks named `app.config.ts` and `toolbar.component.html` | Steps as an `<ol>` with a `.badge .rounded-pill .bg-primary` number (hidden from assistive technology) inside each `<h3>`; code tabs named "[file name]"; code shown open with `CodeViewerComponent collapsible=false` | Differs |
 | 4.7 | Watch out opens an `NgbModal` with Don't, Do instead, Why it matters, and a Got it button | `WatchOutComponent` popover with a single "[Watch out note]" placeholder, per decision 8 | Differs (decided) |
 | 4.9 | Outline caption in a dashed box below the live example | Caption placeholder as a plain paragraph below the example; the live example is the real "after" toolbar with working tooltips | Matches, plus live tooltips |
+| 4.10 | Tabs `toolbar.component.spec.ts` and "[a11y test file]" with placeholder test comments; runner output inside the code block; Test / Protects table with "[Test name]" rows mapped to AC IDs | One open tab, `toolbar.spec.ts`: the real spec that runs in `npm test` (five tests, axe included); runner output as a placeholder line below; Test / Protects table lists the real test names, read from the spec, with an "[Acceptance criteria IDs]" placeholder in each row | Differs |
 
 ## Open questions
 

@@ -2,7 +2,7 @@ import { NgComponentOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { adjacentNavItems, NavItem } from '../../nav-data';
 import { CalloutComponent } from '../../shared/components/callout/callout';
-import { CodeViewerComponent } from '../../shared/components/code-viewer/code-viewer';
+import { CodeFile, CodeViewerComponent } from '../../shared/components/code-viewer/code-viewer';
 import { ResultsTableComponent } from '../../shared/components/results-table/results-table';
 import { ScreenshotComponent } from '../../shared/components/screenshot/screenshot';
 import { TicketComponent } from '../../shared/components/ticket/ticket';
@@ -22,6 +22,14 @@ import { ToolbarComponent as BeforeToolbarComponent } from './examples/before/to
 import { REFACTOR_STEPS, SCREENSHOT_CALLOUTS } from './refactor-steps';
 import { BEFORE_HEADERS, BEFORE_RESULTS } from './results';
 import { CRITERIA, NGB_LINKS, WCAG_LINKS } from './ticket';
+
+function isSpec(file: CodeFile): boolean {
+  return file.name.endsWith('.spec.ts');
+}
+
+function testNamesIn(code: string): string[] {
+  return [...code.matchAll(/\bit\('((?:[^'\\]|\\.)*)'/g)].map((match) => match[1]);
+}
 
 function toLink(item: NavItem | undefined): TutorialLink | undefined {
   return item && { title: item.title, link: `/${item.path}` };
@@ -58,7 +66,10 @@ export class AccessibleTooltipsComponent {
   protected readonly beforeResults = BEFORE_RESULTS;
   protected readonly steps = REFACTOR_STEPS;
   protected readonly afterToolbar = AfterToolbarComponent;
-  protected readonly afterFiles = AFTER_SOURCES.filter((file) => !file.name.endsWith('.spec.ts'));
+  protected readonly afterFiles = AFTER_SOURCES.filter((file) => !isSpec(file));
+  protected readonly afterSpecs = AFTER_SOURCES.filter(isSpec);
+  protected readonly testNames = this.afterSpecs.flatMap((file) => testNamesIn(file.code));
+  protected readonly testsCaptionId = 'accessible-tooltips-tests-caption';
   protected readonly screenshotCallouts = SCREENSHOT_CALLOUTS;
   protected readonly previous = computed(() =>
     toLink(adjacentNavItems(this.navItem().path).previous),

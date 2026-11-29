@@ -3,6 +3,7 @@ import { renderPage, RenderedPage, textOf } from '../../../testing/page';
 import { SITE_NAME } from '../../site-title-strategy';
 import { TUTORIAL_SECTION_LIST } from '../tutorial-sections';
 import { AccessibleTooltipsComponent } from './accessible-tooltips';
+import { SOURCES as AFTER_SOURCES } from './examples/after/sources.generated';
 import { SOURCES as BEFORE_SOURCES } from './examples/before/sources.generated';
 
 describe('AccessibleTooltipsComponent', () => {
@@ -336,6 +337,54 @@ describe('AccessibleTooltipsComponent', () => {
 
     it('has no axe violations, including the example', async () => {
       await expectNoAxeViolations(section());
+    });
+  });
+
+  describe('section 7, automated tests', () => {
+    const section = () => page.element.querySelector<HTMLElement>('#automated-tests')!;
+
+    it('keeps the outline and runner output placeholders', () => {
+      const text = textOf(section());
+      expect(text).toContain(
+        "[What the tests protect against, and what automated tests can't catch]",
+      );
+      expect(text).toContain('[Test runner output: pass summary]');
+    });
+
+    it('shows the real "after" spec, open, as the only file', () => {
+      const viewer = section().querySelector('app-code-viewer')!;
+      expect([...viewer.querySelectorAll('[role="tab"]')].map(textOf)).toEqual(['toolbar.spec.ts']);
+      expect(textOf(viewer)).not.toContain('View code');
+      const spec = AFTER_SOURCES.find((file) => file.name === 'toolbar.spec.ts')!;
+      expect(viewer.querySelector('code')?.textContent).toBe(spec.code);
+    });
+
+    it('lists every test in the spec with a criteria placeholder', () => {
+      const table = section().querySelector('table')!;
+      expect(textOf(table.querySelector('caption'))).toBe(
+        'Tests and the acceptance criteria they protect',
+      );
+      const rows = [...table.querySelectorAll('tbody tr')].map((row) =>
+        [...row.children].map(textOf),
+      );
+      expect(rows).toEqual(
+        [
+          'gives every icon-only button an accessible name',
+          'hides the icons from assistive technology',
+          'shows the tooltip on keyboard focus, not only on hover',
+          'closes the tooltip with Escape without moving focus',
+          'has no automated accessibility violations',
+        ].map((name) => [name, '[Acceptance criteria IDs]']),
+      );
+    });
+
+    it('lets keyboard users scroll the table, named by its caption', () => {
+      const region = section().querySelector<HTMLElement>('.table-responsive')!;
+      expect(region.getAttribute('role')).toBe('region');
+      expect(region.tabIndex).toBe(0);
+      expect(textOf(document.getElementById(region.getAttribute('aria-labelledby')!))).toBe(
+        'Tests and the acceptance criteria they protect',
+      );
     });
   });
 

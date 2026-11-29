@@ -149,6 +149,38 @@
     [number]="7"
   >
     <p class="mb-0">[What the tests protect against, and what automated tests can't catch]</p>
+    <app-code-viewer
+      class="d-block border rounded-3 overflow-hidden"
+      [files]="afterSpecs"
+      [collapsible]="false"
+    />
+    <p class="small text-body-secondary mb-0">[Test runner output: pass summary]</p>
+    <div
+      class="table-responsive border rounded-3"
+      role="region"
+      tabindex="0"
+      [attr.aria-labelledby]="testsCaptionId"
+    >
+      <table class="table align-middle small mb-0">
+        <caption [id]="testsCaptionId" class="visually-hidden">
+          Tests and the acceptance criteria they protect
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="bg-body-tertiary px-3 py-2">Test</th>
+            <th scope="col" class="bg-body-tertiary px-3 py-2">Protects</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (test of testNames; track test) {
+            <tr>
+              <th scope="row" class="fw-normal font-monospace px-3 py-2">{{ test }}</th>
+              <td class="px-3 py-2">[Acceptance criteria IDs]</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
   </app-tutorial-section>
 
   <app-tutorial-section

@@ -38,6 +38,13 @@ jobs:
       - name: Build
         run: npm run build
 
+      - name: Check the component demo is not in the production build
+        run: |
+          if grep -rq "Component demo" dist/; then
+            echo "The dev-only component demo route is in the production build"
+            exit 1
+          fi
+
   e2e:
     name: Browser and accessibility tests
     runs-on: ubuntu-latest

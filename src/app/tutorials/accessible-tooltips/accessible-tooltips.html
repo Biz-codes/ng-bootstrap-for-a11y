@@ -135,6 +135,12 @@
   </app-tutorial-section>
 
   <app-tutorial-section [id]="sections.final.id" [heading]="sections.final.heading" [number]="6">
+    <app-working-example label="Live example · After" [files]="afterFiles">
+      <ng-container *ngComponentOutlet="afterToolbar" />
+    </app-working-example>
+    <p class="mb-0">
+      [What changed, in one sentence, and how to try it: Tab to a button, hover, press Escape]
+    </p>
   </app-tutorial-section>
 
   <app-tutorial-section

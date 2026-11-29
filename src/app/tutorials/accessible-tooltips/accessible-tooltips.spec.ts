@@ -305,6 +305,40 @@ describe('AccessibleTooltipsComponent', () => {
     });
   });
 
+  describe('section 6, final implementation', () => {
+    const section = () => page.element.querySelector<HTMLElement>('#final-implementation')!;
+    const example = () => section().querySelector('app-working-example')!;
+
+    it('labels the live example "Live example · After"', () => {
+      expect(textOf(example().querySelector('.card-header'))).toBe('Live example · After');
+    });
+
+    it('renders the real "after" toolbar, with named buttons', () => {
+      const buttons = [...example().querySelectorAll('app-toolbar button')];
+      expect(buttons.map((button) => button.getAttribute('aria-label'))).toEqual([
+        'Edit',
+        'Delete',
+        'Share',
+      ]);
+      expect(example().querySelector('[data-a11y-example]')).toBeNull();
+    });
+
+    it('offers the "after" component files, not the spec', () => {
+      const tabs = [...example().querySelectorAll('[role="tab"]')].map(textOf);
+      expect(tabs).toEqual(['toolbar.html', 'toolbar.ts']);
+    });
+
+    it('keeps the caption placeholder below the example', () => {
+      expect(textOf(example().nextElementSibling)).toBe(
+        '[What changed, in one sentence, and how to try it: Tab to a button, hover, press Escape]',
+      );
+    });
+
+    it('has no axe violations, including the example', async () => {
+      await expectNoAxeViolations(section());
+    });
+  });
+
   it('has no axe violations', async () => {
     await expectNoAxeViolations(page.element);
   });

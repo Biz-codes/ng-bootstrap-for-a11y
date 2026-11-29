@@ -15,6 +15,8 @@ import { VideoComponent } from '../../shared/components/video/video';
 import { WatchOutComponent } from '../../shared/components/watch-out/watch-out';
 import { WorkingExampleComponent } from '../../shared/components/working-example/working-example';
 import { TUTORIAL_SECTIONS } from '../tutorial-sections';
+import { SOURCES as AFTER_SOURCES } from './examples/after/sources.generated';
+import { ToolbarComponent as AfterToolbarComponent } from './examples/after/toolbar';
 import { SOURCES as BEFORE_SOURCES } from './examples/before/sources.generated';
 import { ToolbarComponent as BeforeToolbarComponent } from './examples/before/toolbar';
 import { REFACTOR_STEPS, SCREENSHOT_CALLOUTS } from './refactor-steps';
@@ -55,6 +57,8 @@ export class AccessibleTooltipsComponent {
   protected readonly beforeHeaders = BEFORE_HEADERS;
   protected readonly beforeResults = BEFORE_RESULTS;
   protected readonly steps = REFACTOR_STEPS;
+  protected readonly afterToolbar = AfterToolbarComponent;
+  protected readonly afterFiles = AFTER_SOURCES.filter((file) => !file.name.endsWith('.spec.ts'));
   protected readonly screenshotCallouts = SCREENSHOT_CALLOUTS;
   protected readonly previous = computed(() =>
     toLink(adjacentNavItems(this.navItem().path).previous),

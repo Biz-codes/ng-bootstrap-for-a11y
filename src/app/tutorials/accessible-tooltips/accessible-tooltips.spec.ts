@@ -388,6 +388,54 @@ describe('AccessibleTooltipsComponent', () => {
     });
   });
 
+  describe('section 8, manual testing after', () => {
+    const section = () => page.element.querySelector<HTMLElement>('#manual-testing-after')!;
+
+    it('shows a results table named "Manual testing results: after"', () => {
+      const table = section().querySelector('table')!;
+      expect(textOf(table.querySelector('caption'))).toBe('Manual testing results: after');
+      expect([...table.querySelectorAll('thead th')].map(textOf)).toEqual([
+        'Test',
+        'Tool',
+        'What happened',
+        'Meets',
+        'Result',
+      ]);
+    });
+
+    it('has four placeholder rows, each marked Pass', () => {
+      const rows = [...section().querySelectorAll('tbody tr')];
+      expect(rows).toHaveLength(4);
+      for (const row of rows) {
+        expect([...row.children].map(textOf)).toEqual([
+          '[Test]',
+          '[Tool]',
+          '[Observed result]',
+          '[Criteria and WCAG met]',
+          'Pass',
+        ]);
+      }
+    });
+
+    it('shows the screen recording placeholder with a caption placeholder', () => {
+      const video = section().querySelector('app-video')!;
+      expect(textOf(video)).toContain('Screen recording coming soon...');
+      expect(textOf(video.querySelector('figcaption'))).toBe(
+        '[Caption: what the video demonstrates]',
+      );
+    });
+
+    it('lists every ticket criterion as met, with an icon and the ID', () => {
+      const box = section().querySelector('.alert-success')!;
+      expect(textOf(box.querySelector('p'))).toBe('Acceptance criteria met');
+      const items = [...box.querySelectorAll('li')];
+      expect(items.map(textOf)).toEqual(['AC1', 'AC2', 'AC3', 'AC4']);
+      for (const item of items) {
+        expect(item.querySelector('svg')?.getAttribute('aria-hidden')).toBe('true');
+      }
+    });
+  });
+
   it('has no axe violations', async () => {
     await expectNoAxeViolations(page.element);
   });

@@ -164,7 +164,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
 - [x] 4.9 Section 6, Final implementation: `WorkingExampleComponent` with the "after" example and its source files as `files`
 - [x] 4.10 Section 7, Automated tests: real, passing specs for the "after" example, shown in `CodeViewerComponent`
-- [ ] 4.11 Section 8, Manual testing (after): `ResultsTableComponent` with placeholder rows, `VideoComponent`
+- [x] 4.11 Section 8, Manual testing (after): `ResultsTableComponent` with placeholder rows, `VideoComponent`
 - [ ] 4.12 Tutorials 2 and 3: pages from `TutorialLayoutComponent`, placeholder sections, status badges
 
 ### Phase 5: Check and ship
@@ -268,6 +268,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.7 | Watch out opens an `NgbModal` with Don't, Do instead, Why it matters, and a Got it button | `WatchOutComponent` popover with a single "[Watch out note]" placeholder, per decision 8 | Differs (decided) |
 | 4.9 | Outline caption in a dashed box below the live example | Caption placeholder as a plain paragraph below the example; the live example is the real "after" toolbar with working tooltips | Matches, plus live tooltips |
 | 4.10 | Tabs `toolbar.component.spec.ts` and "[a11y test file]" with placeholder test comments; runner output inside the code block; Test / Protects table with "[Test name]" rows mapped to AC IDs | One open tab, `toolbar.spec.ts`: the real spec that runs in `npm test` (five tests, axe included); runner output as a placeholder line below; Test / Protects table lists the real test names, read from the spec, with an "[Acceptance criteria IDs]" placeholder in each row | Differs |
+| 4.11 | Rows filled in like section 3, "Meets" column with AC IDs and WCAG numbers; video with "Captions" and "Read the transcript" links | Four rows of placeholders marked Pass, "[Criteria and WCAG met]" in the Meets column; `VideoComponent` placeholder with a caption placeholder and no captions or transcript links until a recording exists | Differs |
+| 4.11 | "Acceptance criteria met" box with a check badge per criterion | `.alert-success` box with an `<ul>` of `.badge` items (check icon hidden from assistive technology, plus the ID), one per ticket criterion | Matches |
 
 ## Open questions
 

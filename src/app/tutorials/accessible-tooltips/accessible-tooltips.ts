@@ -20,7 +20,7 @@ import { ToolbarComponent as AfterToolbarComponent } from './examples/after/tool
 import { SOURCES as BEFORE_SOURCES } from './examples/before/sources.generated';
 import { ToolbarComponent as BeforeToolbarComponent } from './examples/before/toolbar';
 import { REFACTOR_STEPS, SCREENSHOT_CALLOUTS } from './refactor-steps';
-import { BEFORE_HEADERS, BEFORE_RESULTS } from './results';
+import { AFTER_HEADERS, AFTER_RESULTS, BEFORE_HEADERS, BEFORE_RESULTS } from './results';
 import { CRITERIA, NGB_LINKS, WCAG_LINKS } from './ticket';
 
 function isSpec(file: CodeFile): boolean {
@@ -70,6 +70,8 @@ export class AccessibleTooltipsComponent {
   protected readonly afterSpecs = AFTER_SOURCES.filter(isSpec);
   protected readonly testNames = this.afterSpecs.flatMap((file) => testNamesIn(file.code));
   protected readonly testsCaptionId = 'accessible-tooltips-tests-caption';
+  protected readonly afterHeaders = AFTER_HEADERS;
+  protected readonly afterResults = AFTER_RESULTS;
   protected readonly screenshotCallouts = SCREENSHOT_CALLOUTS;
   protected readonly previous = computed(() =>
     toLink(adjacentNavItems(this.navItem().path).previous),

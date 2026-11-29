@@ -27,8 +27,22 @@ test.describe('layout by width', () => {
     }
   });
 
-  test('never scrolls the page sideways', async ({ page }) => {
-    for (const path of ['/', '/dev/components']) {
+  test('never scrolls the page sideways, down to 320px on phones', async ({ page }, testInfo) => {
+    if (testInfo.project.name === 'phone') {
+      await page.setViewportSize({ width: 320, height: 640 });
+    }
+    for (const path of [
+      '/',
+      '/about',
+      '/how-tutorials-work',
+      '/writing-conventions',
+      '/foundations/setup',
+      '/foundations/automated-testing',
+      '/foundations/manual-testing',
+      '/refactors/accessible-tooltips',
+      '/dev/components',
+      '/no/such/page',
+    ]) {
       for (const font of [undefined, 'Verdana']) {
         await page.goto(path);
         await expect(page.locator('main h1')).toBeVisible();

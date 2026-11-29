@@ -161,7 +161,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
 - [x] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"
 - [x] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
-- [ ] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
+- [x] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
 - [ ] 4.9 Section 6, Final implementation: `WorkingExampleComponent` with the "after" example and its source files as `files`
 - [ ] 4.10 Section 7, Automated tests: real, passing specs for the "after" example, shown in `CodeViewerComponent`
 - [ ] 4.11 Section 8, Manual testing (after): `ResultsTableComponent` with placeholder rows, `VideoComponent`

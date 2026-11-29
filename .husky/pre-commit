@@ -1,2 +1,4 @@
+npm run snippets
+git add -- 'src/app/tutorials/*sources.generated.ts' 2>/dev/null || true
 npx lint-staged
 npm test -- --watch=false

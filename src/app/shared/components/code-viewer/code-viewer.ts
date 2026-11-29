@@ -14,6 +14,22 @@ export interface CodeFile {
   name: string;
   language: string;
   code: string;
+  added?: readonly number[];
+}
+
+function render(file: CodeFile): string {
+  if (!file.added?.length) {
+    return highlight(file.code, file.language);
+  }
+  const added = new Set(file.added);
+  return file.code
+    .split('\n')
+    .map((line, index) =>
+      added.has(index + 1)
+        ? `<span class="d-block bg-success-subtle"><span class="text-success-emphasis">+</span> ${highlight(line, file.language)}</span>`
+        : `<span class="d-block">  ${highlight(line, file.language)}</span>`,
+    )
+    .join('');
 }
 
 type CopyState = 'idle' | 'copied' | 'failed';
@@ -28,6 +44,7 @@ let nextId = 0;
 })
 export class CodeViewerComponent {
   readonly files = input.required<readonly CodeFile[]>();
+  readonly collapsible = input(true);
 
   protected readonly panelId = `code-viewer-${nextId++}`;
   protected readonly collapsed = signal(true);
@@ -35,7 +52,7 @@ export class CodeViewerComponent {
   protected readonly copyState = signal<CopyState>('idle');
 
   protected readonly highlightedFiles = computed(() =>
-    this.files().map((file) => ({ ...file, html: highlight(file.code, file.language) })),
+    this.files().map((file) => ({ ...file, html: render(file) })),
   );
 
   private resetTimer: ReturnType<typeof setTimeout> | undefined;

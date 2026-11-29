@@ -197,4 +197,71 @@ describe('CodeViewerComponent', () => {
       await expectNoAxeViolations(element);
     });
   });
+
+  describe('not collapsible', () => {
+    beforeEach(async () => {
+      fixture.componentRef.setInput('collapsible', false);
+      await render();
+    });
+
+    it('has no View code toggle', () => {
+      const labels = [...element.querySelectorAll('button')].map((b) => b.textContent?.trim());
+      expect(labels).not.toContain('View code');
+      expect(labels).not.toContain('Hide code');
+    });
+
+    it('shows the code straight away', () => {
+      expect(tabpanel()).not.toBeNull();
+      expect(code().textContent).toBe(files[0].code);
+    });
+
+    it('has no axe violations', async () => {
+      await expectNoAxeViolations(element);
+    });
+  });
+
+  describe('added lines', () => {
+    const diff: CodeFile = {
+      name: 'toolbar.html',
+      language: 'xml',
+      code: ['<div>', '  <button type="button">[Label]</button>', '</div>'].join('\n'),
+      added: [2],
+    };
+
+    const lines = () => [...code().querySelectorAll(':scope > span.d-block')];
+
+    beforeEach(async () => {
+      fixture.componentRef.setInput('files', [diff]);
+      fixture.componentRef.setInput('collapsible', false);
+      await render();
+    });
+
+    it('renders one block per line', () => {
+      expect(lines()).toHaveLength(3);
+    });
+
+    it('marks added lines with a "+" and a success tint, not color alone', () => {
+      const [first, second, third] = lines();
+      expect(second.classList).toContain('bg-success-subtle');
+      expect(second.textContent?.startsWith('+ ')).toBe(true);
+      for (const line of [first, third]) {
+        expect(line.classList).not.toContain('bg-success-subtle');
+        expect(line.textContent?.startsWith('  ')).toBe(true);
+      }
+    });
+
+    it('still highlights each line', () => {
+      expect(lines()[1].querySelector('.hljs-tag')).not.toBeNull();
+    });
+
+    it('copies the code without the markers', async () => {
+      copyButton().click();
+      await render();
+      expect(writeText).toHaveBeenCalledWith(diff.code);
+    });
+
+    it('has no axe violations', async () => {
+      await expectNoAxeViolations(element);
+    });
+  });
 });

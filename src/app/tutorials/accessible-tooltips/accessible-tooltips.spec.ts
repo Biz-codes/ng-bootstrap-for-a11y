@@ -237,6 +237,74 @@ describe('AccessibleTooltipsComponent', () => {
     });
   });
 
+  describe('section 5, refactor', () => {
+    const section = () => page.element.querySelector<HTMLElement>('#refactor')!;
+    const steps = () => [...section().querySelectorAll(':scope ol > li')];
+
+    it('has three placeholder steps as an ordered list, each with an h3', () => {
+      expect(steps()).toHaveLength(3);
+      expect(steps().map((step) => textOf(step.querySelector('h3')))).toEqual([
+        '1 [Step 1 title: imperative verb + object]',
+        '2 [Step 2 title: imperative verb + object]',
+        '3 [Step 3 title: imperative verb + object]',
+      ]);
+    });
+
+    it('hides the decorative step number from assistive technology', () => {
+      for (const step of steps()) {
+        expect(step.querySelector('h3 .badge')?.getAttribute('aria-hidden')).toBe('true');
+      }
+    });
+
+    it('gives each step why and action placeholders and a result callout', () => {
+      for (const step of steps()) {
+        const text = textOf(step);
+        expect(text).toContain('[Why this step: one sentence, before the code]');
+        expect(text).toContain('[The action: what to change, in which file]');
+        expect(textOf(step.querySelector('app-callout'))).toBe(
+          'You should now see: [The visible or audible result of this step]',
+        );
+      }
+    });
+
+    it('shows each step code open, with the added line marked', () => {
+      for (const step of steps()) {
+        const viewer = step.querySelector('app-code-viewer')!;
+        expect(textOf(viewer)).not.toContain('View code');
+        expect(viewer.querySelector('code .bg-success-subtle')?.textContent).toContain(
+          '[Added line: the change this step makes]',
+        );
+      }
+    });
+
+    it('marks steps 2 and 3 as Beyond the defaults', () => {
+      const flagged = steps().map((step) => textOf(step).includes('Beyond the defaults'));
+      expect(flagged).toEqual([false, true, true]);
+    });
+
+    it('puts a Watch out on step 2 with placeholder content', () => {
+      const watchOuts = steps().map((step) => step.querySelector('app-watch-out button'));
+      expect(watchOuts.map((button) => button?.getAttribute('aria-label') ?? null)).toEqual([
+        null,
+        'Watch out: [The mistake, in 6 words or fewer]',
+        null,
+      ]);
+    });
+
+    it('shows screenshots with alt and caption placeholders on steps 1 and 3', () => {
+      const shots = steps().map((step) => step.querySelector('app-screenshot'));
+      expect(shots.map((shot) => shot !== null)).toEqual([true, false, true]);
+      for (const shot of [shots[0]!, shots[2]!]) {
+        expect(shot.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe(
+          '[Alt text: what to notice in the UI after this step]',
+        );
+        expect(textOf(shot.querySelector('figcaption'))).toBe(
+          '[Caption: what callouts 1 and 2 point to]',
+        );
+      }
+    });
+  });
+
   it('has no axe violations', async () => {
     await expectNoAxeViolations(page.element);
   });

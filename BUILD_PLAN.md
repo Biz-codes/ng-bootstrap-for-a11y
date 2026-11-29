@@ -102,7 +102,7 @@ Standalone components in `src/app/shared/components/`, each with its own spec (k
 | 1.3 | `TutorialSectionComponent` | `app-tutorial-section` | `<section>` with `<h2>` | `heading`, `id`; projected content |
 | 1.4 | `OnThisPageComponent` | `app-on-this-page` | `.nav`, `ngbCollapse` below `xl` | Reads section headings from the layout |
 | 1.5 | `TicketComponent` | `app-ticket` | `.card`, generic design | `ticketId`, `type`, `status`, `criteria` (`{ id, text }[]`), `ngbLinks` and `wcagLinks` (`{ label, href }[]`), `component`, `labels`; projected slots: `[ticketSummary]`, `[ticketDescription]` |
-| 1.6 | `CodeViewerComponent` | `app-code-viewer` | `ngbCollapse` "View code" toggle, `ngbNav` file tabs, "Copy code" button, highlight.js (4.5:1 theme), sideways scroll | `files`: `{ name, language, code }[]` |
+| 1.6 | `CodeViewerComponent` | `app-code-viewer` | `ngbCollapse` "View code" toggle, `ngbNav` file tabs, "Copy code" button, highlight.js (4.5:1 theme), sideways scroll; added lines shown with "+" and `.bg-success-subtle` (4.7) | `files`: `{ name, language, code, added? }[]` (`added` is 1-based line numbers); `collapsible` (default `true`; `false` shows the code with no toggle, 4.7) |
 | 1.7 | `WorkingExampleComponent` | `app-working-example` | Bordered frame on `$body-tertiary-bg`, with `CodeViewerComponent` below | `label`, `files`; projected live demo |
 | 1.8 | `WatchOutComponent` | `app-watch-out` | `.btn-warning .rounded-pill` with text label, `ngbPopover` | `title`; projected popover content |
 | 1.9 | `CalloutComponent` | `app-callout` | `.alert-primary` / `.alert-info` / `.alert-success` / `.alert-warning` | `type`: `note` \| `tip` \| `result` \| `in-the-box` \| `still-add` (4.6); projected content |
@@ -160,7 +160,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 4.4 Section 2, Current implementation: `WorkingExampleComponent` with the "before" example and its source files as `files`
 - [x] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
 - [x] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"
-- [ ] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
+- [x] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
 - [ ] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
 - [ ] 4.9 Section 6, Final implementation: `WorkingExampleComponent` with the "after" example and its source files as `files`
 - [ ] 4.10 Section 7, Automated tests: real, passing specs for the "after" example, shown in `CodeViewerComponent`
@@ -264,6 +264,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.5 | Rows named "Keyboard", "Screen reader" (NVDA + Firefox, VoiceOver + Safari), "Hover and focus", with tools and WCAG numbers filled in | Four rows of "[Test]", "[Tool]", "[Observed result]", "[WCAG criterion]", each marked Fail | Differs |
 | 4.5 | Screenshot placeholder ("[Screenshot: screen reader speech output for the toolbar]") with a caption | `VideoComponent` placeholder ("Screen recording coming soon...") with a caption placeholder, as the plan specifies | Differs |
 | 4.6 | "In the box" and "You still add" cards (`.card .border-info-subtle` / `.border-warning-subtle`) with a check or plus icon on each list item | Two new `CalloutComponent` types, `in-the-box` (`.alert-info`, box icon) and `still-add` (`.alert-warning`, plus icon), side by side from `md`; one icon beside the label, plain bullets on the items | Differs |
+| 4.7 | Steps with a filled number circle, code blocks named `app.config.ts` and `toolbar.component.html` | Steps as an `<ol>` with a `.badge .rounded-pill .bg-primary` number (hidden from assistive technology) inside each `<h3>`; code tabs named "[file name]"; code shown open with `CodeViewerComponent collapsible=false` | Differs |
+| 4.7 | Watch out opens an `NgbModal` with Don't, Do instead, Why it matters, and a Got it button | `WatchOutComponent` popover with a single "[Watch out note]" placeholder, per decision 8 | Differs (decided) |
 
 ## Open questions
 

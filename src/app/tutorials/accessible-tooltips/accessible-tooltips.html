@@ -91,6 +91,47 @@
     [heading]="sections.refactor.heading"
     [number]="5"
   >
+    <ol class="list-unstyled d-flex flex-column gap-5 mb-0">
+      @for (step of steps; track step.number) {
+        <li class="d-flex flex-column gap-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <h3 class="h5 d-flex align-items-center gap-2 mb-0">
+              <span class="badge rounded-pill bg-primary fs-6" aria-hidden="true">{{
+                step.number
+              }}</span>
+              [Step {{ step.number }} title: imperative verb + object]
+            </h3>
+            @if (step.beyondDefaults) {
+              <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"
+                >Beyond the defaults</span
+              >
+            }
+            @if (step.watchOut) {
+              <app-watch-out title="[The mistake, in 6 words or fewer]"
+                >[Watch out note]</app-watch-out
+              >
+            }
+          </div>
+          <div class="d-flex flex-column gap-3 ps-md-5">
+            <p class="mb-0">[Why this step: one sentence, before the code]</p>
+            <p class="mb-0">[The action: what to change, in which file]</p>
+            <app-code-viewer
+              class="d-block border rounded-3 overflow-hidden"
+              [files]="step.files"
+              [collapsible]="false"
+            />
+            @if (step.screenshot) {
+              <app-screenshot
+                alt="[Alt text: what to notice in the UI after this step]"
+                [callouts]="screenshotCallouts"
+                >[Caption: what callouts 1 and 2 point to]</app-screenshot
+              >
+            }
+            <app-callout type="result">[The visible or audible result of this step]</app-callout>
+          </div>
+        </li>
+      }
+    </ol>
   </app-tutorial-section>
 
   <app-tutorial-section [id]="sections.final.id" [heading]="sections.final.heading" [number]="6">

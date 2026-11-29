@@ -102,10 +102,10 @@ Standalone components in `src/app/shared/components/`, each with its own spec (k
 | 1.3 | `TutorialSectionComponent` | `app-tutorial-section` | `<section>` with `<h2>` | `heading`, `id`; projected content |
 | 1.4 | `OnThisPageComponent` | `app-on-this-page` | `.nav`, `ngbCollapse` below `xl` | Reads section headings from the layout |
 | 1.5 | `TicketComponent` | `app-ticket` | `.card`, generic design | `ticketId`, `type`, `status`, `criteria` (`{ id, text }[]`), `ngbLinks` and `wcagLinks` (`{ label, href }[]`), `component`, `labels`; projected slots: `[ticketSummary]`, `[ticketDescription]` |
-| 1.6 | `CodeViewerComponent` | `app-code-viewer` | `ngbCollapse` "View code" toggle, `ngbNav` file tabs, "Copy code" button, highlight.js (4.5:1 theme), sideways scroll | `files`: `{ name, language, code }[]` |
+| 1.6 | `CodeViewerComponent` | `app-code-viewer` | `ngbCollapse` "View code" toggle, `ngbNav` file tabs, "Copy code" button, highlight.js (4.5:1 theme), sideways scroll; added lines shown with "+" and `.bg-success-subtle` (4.7) | `files`: `{ name, language, code, added? }[]` (`added` is 1-based line numbers); `collapsible` (default `true`; `false` shows the code with no toggle, 4.7) |
 | 1.7 | `WorkingExampleComponent` | `app-working-example` | Bordered frame on `$body-tertiary-bg`, with `CodeViewerComponent` below | `label`, `files`; projected live demo |
 | 1.8 | `WatchOutComponent` | `app-watch-out` | `.btn-warning .rounded-pill` with text label, `ngbPopover` | `title`; projected popover content |
-| 1.9 | `CalloutComponent` | `app-callout` | `.alert-primary` / `.alert-info` / `.alert-success` | `type`: `note` \| `tip` \| `result`; projected content |
+| 1.9 | `CalloutComponent` | `app-callout` | `.alert-primary` / `.alert-info` / `.alert-success` / `.alert-warning` | `type`: `note` \| `tip` \| `result` \| `in-the-box` \| `still-add` (4.6); projected content |
 | 1.10 | `PassFailBadgeComponent` | `app-pass-fail` | `.badge` with icon and word | `result`: `pass` \| `fail` |
 | 1.11 | `ResultsTableComponent` | `app-results-table` | `.table` in `.table-responsive`, `PassFailBadgeComponent` | `label` (visually hidden caption), `headers`, `resultHeader`, `rows` (`{ cells, result }[]`) |
 | 1.12 | `ScreenshotComponent` | `app-screenshot` | `figure.figure`, numbered callouts | `src` (optional; placeholder until set), `alt` (`[Alt text: …]` until filled), `callouts` (`{ x, y }[]` in %); projected caption |
@@ -154,18 +154,18 @@ One commit per component, in table order:
 
 Tutorial 1 is assembled from Phase 1 components, one commit per step:
 
-- [ ] 4.1 Page: `TutorialLayoutComponent` with eight `TutorialSectionComponent`s, `StatusBadgeComponent`, `OnThisPageComponent`, previous/next links
-- [ ] 4.2 Section 1, Ticket: `TicketComponent` with placeholder slots and real ng-bootstrap and WCAG links
-- [ ] 4.3 "Before" example component: icon-only buttons with no accessible name or tooltip
-- [ ] 4.4 Section 2, Current implementation: `WorkingExampleComponent` with the "before" example and its source files as `files`
-- [ ] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
-- [ ] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"
-- [ ] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
-- [ ] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
-- [ ] 4.9 Section 6, Final implementation: `WorkingExampleComponent` with the "after" example and its source files as `files`
-- [ ] 4.10 Section 7, Automated tests: real, passing specs for the "after" example, shown in `CodeViewerComponent`
-- [ ] 4.11 Section 8, Manual testing (after): `ResultsTableComponent` with placeholder rows, `VideoComponent`
-- [ ] 4.12 Tutorials 2 and 3: pages from `TutorialLayoutComponent`, placeholder sections, status badges
+- [x] 4.1 Page: `TutorialLayoutComponent` with eight `TutorialSectionComponent`s, `StatusBadgeComponent`, `OnThisPageComponent`, previous/next links
+- [x] 4.2 Section 1, Ticket: `TicketComponent` with placeholder slots and real ng-bootstrap and WCAG links
+- [x] 4.3 "Before" example component: icon-only buttons with no accessible name or tooltip
+- [x] 4.4 Section 2, Current implementation: `WorkingExampleComponent` with the "before" example and its source files as `files`
+- [x] 4.5 Section 3, Manual testing (before): `ResultsTableComponent` with placeholder rows, `VideoComponent`
+- [x] 4.6 Section 4, Unboxing: placeholders, `CalloutComponent` where the mockup shows "In the box"
+- [x] 4.7 Section 5, Refactor: placeholder steps, `ScreenshotComponent`s with `[Alt text: …]`, `WatchOutComponent`s with placeholder content
+- [x] 4.8 "After" example component: same buttons with `aria-label` and `ngbTooltip`
+- [x] 4.9 Section 6, Final implementation: `WorkingExampleComponent` with the "after" example and its source files as `files`
+- [x] 4.10 Section 7, Automated tests: real, passing specs for the "after" example, shown in `CodeViewerComponent`
+- [x] 4.11 Section 8, Manual testing (after): `ResultsTableComponent` with placeholder rows, `VideoComponent`
+- [x] 4.12 Tutorials 2 and 3: pages from `TutorialLayoutComponent`, placeholder sections, status badges
 
 ### Phase 5: Check and ship
 
@@ -254,6 +254,23 @@ Running list for 5.3 and a possible wireframe revision.
 | 3.2 | About and How tutorials work appear as sections of the Home mockup; no Writing conventions page (the style sheet artboard is a design reference) | Separate pages, each with `PageHeaderComponent` (`<h1>` plus status badge) and placeholders. About uses the Home mockup outline prompts. How tutorials work lists the eight section names as an `<ol>`, not the mockup card grid. Writing conventions has one `<h2>` placeholder section per topic from the style sheet | Differs |
 | 3.3 | Not in the mockup | `PageHeaderComponent` plus an intro placeholder and four `<h2>` placeholder sections: template linting with angular-eslint, unit tests with axe-core, browser tests with Playwright and axe, and running the tests on every commit and pull request | Added |
 | 3.4 | Card on the Home mockup only ("Foundations · Planned") | Page with `PageHeaderComponent`, an intro placeholder, and four `<h2>` placeholder sections: keyboard navigation, screen readers (NVDA and JAWS), browser developer tools and axe DevTools, and other checks | Added |
+| 4.1 | Breadcrumb ("Refactors / Accessible tooltips for icon-only buttons") above the `<h1>` | Not built; the side nav marks the current page and its group | Differs |
+| 4.1 | "Refactor" and "ngbTooltip" badges, clock icon, "[X] min · Tested with Angular [version] and ng-bootstrap [version]" under the `<h1>` | Status badge beside the `<h1>`; the time and versions line is a plain `.small .text-body-secondary` placeholder paragraph with no badges or icon | Differs |
+| 4.1 | Previous "How tutorials work", next "[Next tutorial]" | Previous and next come from the nav order: previous is "Manual a11y testing"; no next link while this is the last page | Differs |
+| 4.1 | How tutorials work cards: "Ticket", "Manual testing: before", "Manual testing: after" | Section names live in `src/app/tutorials/tutorial-sections.ts` and match the tutorial mockup headings ("The ticket", "Manual testing: before", "Manual testing: after"); the How tutorials work page reads the same list | Matches tutorial mockup |
+| 4.2 | Acceptance criteria prompts that describe each criterion ("[Given / When / Then: every icon-only button has an accessible name]", "[Tooltip appears on keyboard focus, not only on hover]", and so on) | Four generic "[Acceptance criterion]" placeholders, AC1 to AC4, so the criteria are written by the owner | Differs |
+| 4.3–4.4 | Code tabs `toolbar.component.html`, `toolbar.component.ts`, `toolbar.component.scss` holding placeholder comments | Tabs `toolbar.html` and `toolbar.ts` (current Angular file naming, no stylesheet) showing the real source of the running example, copied in by `npm run snippets` | Differs |
+| 4.3–4.4 | Edit, delete, and share icon buttons | Same three icons, as a real component rendered in the live example | Matches |
+| 4.5 | Rows named "Keyboard", "Screen reader" (NVDA + Firefox, VoiceOver + Safari), "Hover and focus", with tools and WCAG numbers filled in | Four rows of "[Test]", "[Tool]", "[Observed result]", "[WCAG criterion]", each marked Fail | Differs |
+| 4.5 | Screenshot placeholder ("[Screenshot: screen reader speech output for the toolbar]") with a caption | `VideoComponent` placeholder ("Screen recording coming soon...") with a caption placeholder, as the plan specifies | Differs |
+| 4.6 | "In the box" and "You still add" cards (`.card .border-info-subtle` / `.border-warning-subtle`) with a check or plus icon on each list item | Two new `CalloutComponent` types, `in-the-box` (`.alert-info`, box icon) and `still-add` (`.alert-warning`, plus icon), side by side from `md`; one icon beside the label, plain bullets on the items | Differs |
+| 4.7 | Steps with a filled number circle, code blocks named `app.config.ts` and `toolbar.component.html` | Steps as an `<ol>` with a `.badge .rounded-pill .bg-primary` number (hidden from assistive technology) inside each `<h3>`; code tabs named "[file name]"; code shown open with `CodeViewerComponent collapsible=false` | Differs |
+| 4.7 | Watch out opens an `NgbModal` with Don't, Do instead, Why it matters, and a Got it button | `WatchOutComponent` popover with a single "[Watch out note]" placeholder, per decision 8 | Differs (decided) |
+| 4.9 | Outline caption in a dashed box below the live example | Caption placeholder as a plain paragraph below the example; the live example is the real "after" toolbar with working tooltips | Matches, plus live tooltips |
+| 4.10 | Tabs `toolbar.component.spec.ts` and "[a11y test file]" with placeholder test comments; runner output inside the code block; Test / Protects table with "[Test name]" rows mapped to AC IDs | One open tab, `toolbar.spec.ts`: the real spec that runs in `npm test` (five tests, axe included); runner output as a placeholder line below; Test / Protects table lists the real test names, read from the spec, with an "[Acceptance criteria IDs]" placeholder in each row | Differs |
+| 4.11 | Rows filled in like section 3, "Meets" column with AC IDs and WCAG numbers; video with "Captions" and "Read the transcript" links | Four rows of placeholders marked Pass, "[Criteria and WCAG met]" in the Meets column; `VideoComponent` placeholder with a caption placeholder and no captions or transcript links until a recording exists | Differs |
+| 4.11 | "Acceptance criteria met" box with a check badge per criterion | `.alert-success` box with an `<ul>` of `.badge` items (check icon hidden from assistive technology, plus the ID), one per ticket criterion | Matches |
+| 4.12 | Tutorials 2 and 3 appear only as "Foundations · Planned" cards on Home | Both use `TutorialLayoutComponent` through one `OutlineTutorialComponent`: time and versions placeholder, intro placeholder, numbered `[Heading: …]` sections with On this page, previous/next from the nav order. Set up Bootstrap and ng-bootstrap: installation, imports, project setup. Manual a11y testing replaces the 3.4 outline page and keeps its four topics | Added |
 
 ## Open questions
 

@@ -3,9 +3,13 @@
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
+    "snippets": "node scripts/snippets.mjs",
+    "prestart": "npm run snippets",
     "start": "ng serve",
+    "prebuild": "npm run snippets",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
+    "pretest": "npm run snippets",
     "test": "ng test",
     "lint": "ng lint",
     "prepare": "husky",

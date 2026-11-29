@@ -1,7 +1,10 @@
 import axe, { type ElementContext, type Result, type RunOptions } from 'axe-core';
 
 const defaultOptions: RunOptions = {
-  runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'] },
+  runOnly: {
+    type: 'tag',
+    values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa', 'best-practice'],
+  },
   rules: {
     'color-contrast': { enabled: false },
     region: { enabled: false },
@@ -26,7 +29,12 @@ export function formatViolations(violations: Result[]): string {
     .join('\n\n');
 }
 
-export async function expectNoAxeViolations(context: ElementContext, options?: RunOptions): Promise<void> {
-  const violations = await runAxe(context, options);
+export const BROKEN_EXAMPLE_SELECTOR = '[data-a11y-example="before"]';
+
+export async function expectNoAxeViolations(context: Element, options?: RunOptions): Promise<void> {
+  const violations = await runAxe(
+    { include: [context], exclude: [[BROKEN_EXAMPLE_SELECTOR]] },
+    options,
+  );
   expect(violations, formatViolations(violations)).toEqual([]);
 }

@@ -27,14 +27,14 @@ describe('HowTutorialsWorkComponent', () => {
   it('lists the eight tutorial sections in order, each with a placeholder', () => {
     const items = [...page.element.querySelectorAll('ol > li')].map(textOf);
     expect(items).toEqual([
-      'Ticket: [What this section shows]',
+      'The ticket: [What this section shows]',
       'Current implementation: [What this section shows]',
-      'Manual a11y testing (before): [What this section shows]',
+      'Manual testing: before: [What this section shows]',
       'Unboxing: [What this section shows]',
       'Refactor, step by step: [What this section shows]',
       'Final implementation: [What this section shows]',
       'Automated tests: [What this section shows]',
-      'Manual a11y testing (after): [What this section shows]',
+      'Manual testing: after: [What this section shows]',
     ]);
   });
 

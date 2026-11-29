@@ -1,31 +1,33 @@
-<div class="px-3 py-2">
-  <button
-    type="button"
-    class="btn btn-primary btn-sm lh-lg px-3 py-2 d-inline-flex align-items-center gap-2 fw-semibold"
-    [attr.aria-expanded]="!collapsed()"
-    [attr.aria-controls]="panelId"
-    (click)="toggle()"
-  >
-    <svg
-      width="16"
-      height="16"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      focusable="false"
+@if (collapsible()) {
+  <div class="px-3 py-2">
+    <button
+      type="button"
+      class="btn btn-primary btn-sm lh-lg px-3 py-2 d-inline-flex align-items-center gap-2 fw-semibold"
+      [attr.aria-expanded]="!collapsed()"
+      [attr.aria-controls]="panelId"
+      (click)="toggle()"
     >
-      <polyline points="16 18 22 12 16 6" />
-      <polyline points="8 6 2 12 8 18" />
-    </svg>
-    {{ collapsed() ? 'View code' : 'Hide code' }}
-  </button>
-</div>
+      <svg
+        width="16"
+        height="16"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <polyline points="16 18 22 12 16 6" />
+        <polyline points="8 6 2 12 8 18" />
+      </svg>
+      {{ collapsed() ? 'View code' : 'Hide code' }}
+    </button>
+  </div>
+}
 
-<div [id]="panelId" [ngbCollapse]="collapsed()">
+<div [id]="panelId" [ngbCollapse]="collapsible() && collapsed()">
   <div data-bs-theme="dark" class="bg-body">
     <div class="d-flex align-items-end px-2 pt-2">
       <div

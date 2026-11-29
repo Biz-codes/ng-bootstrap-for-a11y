@@ -30,13 +30,39 @@ describe('CalloutComponent', () => {
     element = fixture.nativeElement;
   });
 
-  const cases: { type: CalloutType; label: string; alertClass: string; icon: boolean }[] = [
-    { type: 'note', label: 'Note:', alertClass: 'alert-primary', icon: false },
-    { type: 'tip', label: 'Tip:', alertClass: 'alert-info', icon: false },
-    { type: 'result', label: 'You should now see:', alertClass: 'alert-success', icon: true },
+  const cases: {
+    type: CalloutType;
+    label: string;
+    alertClass: string;
+    icon: boolean;
+    stacked: boolean;
+  }[] = [
+    { type: 'note', label: 'Note:', alertClass: 'alert-primary', icon: false, stacked: false },
+    { type: 'tip', label: 'Tip:', alertClass: 'alert-info', icon: false, stacked: false },
+    {
+      type: 'result',
+      label: 'You should now see:',
+      alertClass: 'alert-success',
+      icon: true,
+      stacked: false,
+    },
+    {
+      type: 'in-the-box',
+      label: 'In the box',
+      alertClass: 'alert-info',
+      icon: true,
+      stacked: true,
+    },
+    {
+      type: 'still-add',
+      label: 'You still add',
+      alertClass: 'alert-warning',
+      icon: true,
+      stacked: true,
+    },
   ];
 
-  for (const { type, label, alertClass, icon } of cases) {
+  for (const { type, label, alertClass, icon, stacked } of cases) {
     describe(type, () => {
       beforeEach(() => render(type));
 
@@ -50,7 +76,12 @@ describe('CalloutComponent', () => {
         expect(alert().textContent?.replace(/\s+/g, ' ').trim()).toBe(`${label} [Callout text]`);
       });
 
-      it(icon ? 'shows a decorative check icon' : 'shows no icon', () => {
+      it(stacked ? 'puts the label on its own line' : 'runs the label into the text', () => {
+        const strong = alert().querySelector('strong')!;
+        expect(strong.classList.contains('d-block')).toBe(stacked);
+      });
+
+      it(icon ? 'shows a decorative icon' : 'shows no icon', () => {
         const svg = alert().querySelector('svg');
         if (icon) {
           expect(svg?.getAttribute('aria-hidden')).toBe('true');

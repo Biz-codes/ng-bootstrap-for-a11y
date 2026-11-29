@@ -26,6 +26,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Check example sources are up to date
+        run: npm run snippets -- --check
+
       - name: Lint
         run: npm run lint
 

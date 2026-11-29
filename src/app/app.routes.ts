@@ -1,6 +1,15 @@
 import { Type } from '@angular/core';
 import { Routes } from '@angular/router';
 import { NAV_ITEMS } from './nav-data';
+import { MANUAL_TESTING_OUTLINE, SETUP_OUTLINE } from './tutorials/outline-tutorial/outlines';
+
+const outlineTutorial = () =>
+  import('./tutorials/outline-tutorial/outline-tutorial').then((m) => m.OutlineTutorialComponent);
+
+const pageData: Partial<Record<string, Record<string, unknown>>> = {
+  'foundations/setup': { outline: SETUP_OUTLINE },
+  'foundations/manual-testing': { outline: MANUAL_TESTING_OUTLINE },
+};
 
 const pageComponents: Partial<Record<string, () => Promise<Type<unknown>>>> = {
   '': () => import('./pages/home/home').then((m) => m.HomeComponent),
@@ -13,10 +22,14 @@ const pageComponents: Partial<Record<string, () => Promise<Type<unknown>>>> = {
     import('./pages/writing-conventions/writing-conventions').then(
       (m) => m.WritingConventionsComponent,
     ),
+  'foundations/setup': outlineTutorial,
   'foundations/automated-testing': () =>
     import('./pages/automated-testing/automated-testing').then((m) => m.AutomatedTestingComponent),
-  'foundations/manual-testing': () =>
-    import('./pages/manual-testing/manual-testing').then((m) => m.ManualTestingComponent),
+  'foundations/manual-testing': outlineTutorial,
+  'refactors/accessible-tooltips': () =>
+    import('./tutorials/accessible-tooltips/accessible-tooltips').then(
+      (m) => m.AccessibleTooltipsComponent,
+    ),
 };
 
 const placeholder = () =>
@@ -26,7 +39,7 @@ const pageRoutes: Routes = NAV_ITEMS.map((item) => ({
   path: item.path,
   pathMatch: 'full',
   title: item.title,
-  data: { navItem: item },
+  data: { navItem: item, ...pageData[item.path] },
   loadComponent: pageComponents[item.path] ?? placeholder,
 }));
 

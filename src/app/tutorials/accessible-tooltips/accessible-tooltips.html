@@ -1,0 +1,225 @@
+<app-tutorial-layout
+  [title]="navItem().title"
+  [status]="navItem().status"
+  [previous]="links().previous"
+  [next]="links().next"
+>
+  <div class="d-flex flex-column gap-3">
+    <p class="small text-body-secondary mb-0">
+      [X] min · Tested with Angular [version] and ng-bootstrap [version]
+    </p>
+    <p class="lead mb-0">[The problem in one sentence: who is affected and how]</p>
+    <p class="mb-0">[What the reader will have when they finish]</p>
+  </div>
+
+  <app-tutorial-section [id]="sections.ticket.id" [heading]="sections.ticket.heading" [number]="1">
+    <app-ticket
+      ticketId="A11Y-1"
+      type="Story"
+      status="To do"
+      component="Toolbar"
+      [labels]="['a11y', 'refactor']"
+      [criteria]="criteria"
+      [ngbLinks]="ngbLinks"
+      [wcagLinks]="wcagLinks"
+    >
+      <span ticketSummary>[One line: the user-facing problem, not the fix]</span>
+      <span ticketDescription class="d-flex flex-column gap-1">
+        <span>[User story: As a [user], I want [goal] so that [benefit]]</span>
+        <span>[Context: where the toolbar lives and how it is used]</span>
+      </span>
+    </app-ticket>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.current.id"
+    [heading]="sections.current.heading"
+    [number]="2"
+  >
+    <p class="mb-0">[Where this code comes from and what it is meant to do]</p>
+    <app-working-example label="Live example · Before" [files]="beforeSources">
+      <div data-a11y-example="before">
+        <ng-container *ngComponentOutlet="beforeToolbar" />
+      </div>
+    </app-working-example>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.testingBefore.id"
+    [heading]="sections.testingBefore.heading"
+    [number]="3"
+  >
+    <p class="mb-0">[What you tested with, and that the results below are what you observed]</p>
+    <app-results-table
+      label="Manual testing results: before"
+      [headers]="beforeHeaders"
+      resultHeader="Result"
+      [rows]="beforeResults"
+    />
+    <app-video title="Manual testing: before">[Caption: what the video demonstrates]</app-video>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.unboxing.id"
+    [heading]="sections.unboxing.heading + ' ngbTooltip'"
+    [number]="4"
+  >
+    <p class="mb-0">[What adding the directive with no options changes, and how you checked]</p>
+    <div class="row row-cols-1 row-cols-md-2 g-3">
+      <div class="col">
+        <app-callout type="in-the-box" class="h-100">
+          <ul class="d-flex flex-column gap-2 ps-3 mb-0">
+            <li>[Default behavior 1, linked to the API docs]</li>
+            <li>[Default behavior 2, and how you verified it]</li>
+            <li>[Default behavior 3]</li>
+          </ul>
+        </app-callout>
+      </div>
+      <div class="col">
+        <app-callout type="still-add" class="h-100">
+          <ul class="d-flex flex-column gap-2 ps-3 mb-0">
+            <li>[What the directive does not do for you, e.g. the accessible name]</li>
+            <li>[Anything else the defaults leave out]</li>
+          </ul>
+        </app-callout>
+      </div>
+    </div>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.refactor.id"
+    [heading]="sections.refactor.heading"
+    [number]="5"
+  >
+    <ol class="list-unstyled d-flex flex-column gap-5 mb-0">
+      @for (step of steps; track step.number) {
+        <li class="d-flex flex-column gap-3">
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <h3 class="h5 d-flex align-items-center gap-2 mb-0">
+              <span class="badge rounded-pill bg-primary fs-6" aria-hidden="true">{{
+                step.number
+              }}</span>
+              [Step {{ step.number }} title: imperative verb + object]
+            </h3>
+            @if (step.beyondDefaults) {
+              <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis"
+                >Beyond the defaults</span
+              >
+            }
+            @if (step.watchOut) {
+              <app-watch-out title="[The mistake, in 6 words or fewer]"
+                >[Watch out note]</app-watch-out
+              >
+            }
+          </div>
+          <div class="d-flex flex-column gap-3 ps-md-5">
+            <p class="mb-0">[Why this step: one sentence, before the code]</p>
+            <p class="mb-0">[The action: what to change, in which file]</p>
+            <app-code-viewer
+              class="d-block border rounded-3 overflow-hidden"
+              [files]="step.files"
+              [collapsible]="false"
+            />
+            @if (step.screenshot) {
+              <app-screenshot
+                alt="[Alt text: what to notice in the UI after this step]"
+                [callouts]="screenshotCallouts"
+                >[Caption: what callouts 1 and 2 point to]</app-screenshot
+              >
+            }
+            <app-callout type="result">[The visible or audible result of this step]</app-callout>
+          </div>
+        </li>
+      }
+    </ol>
+  </app-tutorial-section>
+
+  <app-tutorial-section [id]="sections.final.id" [heading]="sections.final.heading" [number]="6">
+    <app-working-example label="Live example · After" [files]="afterFiles">
+      <ng-container *ngComponentOutlet="afterToolbar" />
+    </app-working-example>
+    <p class="mb-0">
+      [What changed, in one sentence, and how to try it: Tab to a button, hover, press Escape]
+    </p>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.automated.id"
+    [heading]="sections.automated.heading"
+    [number]="7"
+  >
+    <p class="mb-0">[What the tests protect against, and what automated tests can't catch]</p>
+    <app-code-viewer
+      class="d-block border rounded-3 overflow-hidden"
+      [files]="afterSpecs"
+      [collapsible]="false"
+    />
+    <p class="small text-body-secondary mb-0">[Test runner output: pass summary]</p>
+    <div
+      class="table-responsive border rounded-3"
+      role="region"
+      tabindex="0"
+      [attr.aria-labelledby]="testsCaptionId"
+    >
+      <table class="table align-middle small mb-0">
+        <caption [id]="testsCaptionId" class="visually-hidden">
+          Tests and the acceptance criteria they protect
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col" class="bg-body-tertiary px-3 py-2">Test</th>
+            <th scope="col" class="bg-body-tertiary px-3 py-2">Protects</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (test of testNames; track test) {
+            <tr>
+              <th scope="row" class="fw-normal font-monospace px-3 py-2">{{ test }}</th>
+              <td class="px-3 py-2">[Acceptance criteria IDs]</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </app-tutorial-section>
+
+  <app-tutorial-section
+    [id]="sections.testingAfter.id"
+    [heading]="sections.testingAfter.heading"
+    [number]="8"
+  >
+    <app-results-table
+      label="Manual testing results: after"
+      [headers]="afterHeaders"
+      resultHeader="Result"
+      [rows]="afterResults"
+    />
+    <app-video title="Manual testing: after">[Caption: what the video demonstrates]</app-video>
+    <div class="alert alert-success mb-0">
+      <p class="fw-bold mb-2">Acceptance criteria met</p>
+      <ul class="list-unstyled d-flex flex-wrap gap-2 mb-0">
+        @for (criterion of criteria; track criterion.id) {
+          <li
+            class="badge rounded-pill bg-body text-success-emphasis border border-success-subtle d-inline-flex align-items-center gap-1"
+          >
+            <svg
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <polyline points="20 6 9 17 4 12" />
+            </svg>
+            {{ criterion.id }}
+          </li>
+        }
+      </ul>
+    </div>
+  </app-tutorial-section>
+</app-tutorial-layout>

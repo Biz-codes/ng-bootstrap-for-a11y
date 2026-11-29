@@ -173,7 +173,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 5.2 Manual keyboard pass at phone, tablet, and desktop widths
 - [x] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
 - [ ] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
-- [ ] 5.5 List every placeholder the owner needs to fill, by page
+- [x] 5.5 List every placeholder the owner needs to fill, by page
 
 ### Later
 

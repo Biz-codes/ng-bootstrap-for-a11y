@@ -171,7 +171,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 
 - [x] 5.1 Run the `a11y-review` skill across the whole site; fix findings
 - [x] 5.2 Manual keyboard pass at phone, tablet, and desktop widths
-- [ ] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
+- [x] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
 - [ ] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
 - [ ] 5.5 List every placeholder the owner needs to fill, by page
 
@@ -271,6 +271,8 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.11 | Rows filled in like section 3, "Meets" column with AC IDs and WCAG numbers; video with "Captions" and "Read the transcript" links | Four rows of placeholders marked Pass, "[Criteria and WCAG met]" in the Meets column; `VideoComponent` placeholder with a caption placeholder and no captions or transcript links until a recording exists | Differs |
 | 4.11 | "Acceptance criteria met" box with a check badge per criterion | `.alert-success` box with an `<ul>` of `.badge` items (check icon hidden from assistive technology, plus the ID), one per ticket criterion | Matches |
 | 4.12 | Tutorials 2 and 3 appear only as "Foundations · Planned" cards on Home | Both use `TutorialLayoutComponent` through one `OutlineTutorialComponent`: time and versions placeholder, intro placeholder, numbered `[Heading: …]` sections with On this page, previous/next from the nav order. Set up Bootstrap and ng-bootstrap: installation, imports, project setup. Manual a11y testing replaces the 3.4 outline page and keeps its four topics | Added |
+| 5.3 | Side nav column runs the full height of the window | Stopped where the nav links ended on short pages, leaving white below; fixed so the column and the footer reach the bottom of the window | Matches (fixed) |
+| 5.3 | Phone: "Hide code" button spans the width of the example | `.btn-sm` button at its natural width on every screen size | Differs |
 
 ## Open questions
 

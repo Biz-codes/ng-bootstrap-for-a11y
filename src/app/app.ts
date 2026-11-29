@@ -10,6 +10,7 @@ import { SideNavComponent } from './layout/side-nav/side-nav';
   selector: 'app-root',
   imports: [FooterComponent, HeaderComponent, RouterOutlet, SideNavComponent],
   templateUrl: './app.html',
+  host: { class: 'd-flex flex-column min-vh-100' },
 })
 export class App {
   protected readonly mainId = MAIN_ID;

@@ -24,4 +24,15 @@ The project owner writes all documentation and tutorial content. Claude builds t
 
 - Angular 22, Bootstrap 5.3.8, ng-bootstrap 21. Styled with Bootstrap classes, utility classes wherever possible; themed through Sass variables in `src/styles.scss`.
 - Design decisions and planned tutorials: `BUILD_PLAN.md`. Design reference: `DESIGN.md`. Mockups: https://claude.ai/artifact/YNo5DKTvmajhYrEStYKJgC
-- Commands: `npm start`, `npm run build`, `npm test`.
+- Commands:
+
+  | Command | Runs |
+  |---------|------|
+  | `npm start` | `npm run snippets`, then `ng serve` |
+  | `npm run build` | `npm run snippets`, then `ng build` |
+  | `npm run watch` | `ng build --watch --configuration development` |
+  | `npm test` | `npm run snippets`, then `ng test` (Vitest with axe-core) |
+  | `npm run lint` | `ng lint` (angular-eslint, including template accessibility rules) |
+  | `npm run e2e` | `playwright test` (axe, keyboard, and layout tests at 375, 768, and 1280px) |
+  | `npm run snippets` | `node scripts/snippets.mjs` (copies example source files into `sources.generated.ts`; `-- --check` fails if they are out of date) |
+  | `npm run placeholders` | Lists every placeholder by page, through Playwright |

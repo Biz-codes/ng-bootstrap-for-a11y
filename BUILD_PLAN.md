@@ -172,12 +172,14 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 5.1 Run the `a11y-review` skill across the whole site; fix findings
 - [x] 5.2 Manual keyboard pass at phone, tablet, and desktop widths
 - [x] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
-- [ ] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
+- [x] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
 - [x] 5.5 List every placeholder the owner needs to fill, by page
 
 ### Later
 
 - [ ] Video-hosting/deploy target decisions and record videos 
+- [ ] Deploy setup, once hosting is decided (the host must serve `index.html` for every route)
+- [ ] Owner's manual testing pass: screen readers (NVDA, JAWS), keyboard, zoom
 - [ ] Dark mode palette, contrast-checked
 - [ ] Header theme toggle with `aria-label` and `ngbTooltip`
 

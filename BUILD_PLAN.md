@@ -100,7 +100,7 @@ Standalone components in `src/app/shared/components/`, each with its own spec (k
 |------|-----------|----------|------------|-------|
 | 1.1 | `StatusBadgeComponent` | `app-status-badge` | `.badge`, text plus color | `status`: `coming-soon` \| `under-construction` |
 | 1.2 | `TutorialLayoutComponent` | `app-tutorial-layout` | Grid, previous/next links | `title`, `status`, `previous`, `next`; projected sections |
-| 1.3 | `TutorialSectionComponent` | `app-tutorial-section` | `<section>` with `<h2>` | `heading`, `id`; projected content |
+| 1.3 | `TutorialSectionComponent` | `app-tutorial-section` | `<section>` with `<h2>` | `heading`, `id`, `number`; projected content |
 | 1.4 | `OnThisPageComponent` | `app-on-this-page` | `.nav`, `ngbCollapse` below `xl` | Reads section headings from the layout |
 | 1.5 | `TicketComponent` | `app-ticket` | `.card`, generic design | `ticketId`, `type`, `status`, `criteria` (`{ id, text }[]`), `ngbLinks` and `wcagLinks` (`{ label, href }[]`), `component`, `labels`; projected slots: `[ticketSummary]`, `[ticketDescription]` |
 | 1.6 | `CodeViewerComponent` | `app-code-viewer` | `ngbCollapse` "View code" toggle, `ngbNav` file tabs, "Copy code" button, highlight.js (4.5:1 theme), sideways scroll; added lines shown with "+" and `.bg-success-subtle` (4.7) | `files`: `{ name, language, code, added? }[]` (`added` is 1-based line numbers); `collapsible` (default `true`; `false` shows the code with no toggle, 4.7) |
@@ -111,6 +111,7 @@ Standalone components in `src/app/shared/components/`, each with its own spec (k
 | 1.11 | `ResultsTableComponent` | `app-results-table` | `.table` in `.table-responsive`, `PassFailBadgeComponent` | `label` (visually hidden caption), `headers`, `resultHeader`, `rows` (`{ cells, result }[]`) |
 | 1.12 | `ScreenshotComponent` | `app-screenshot` | `figure.figure`, numbered callouts | `src` (optional; placeholder until set), `alt` (`[Alt text: …]` until filled), `callouts` (`{ x, y }[]` in %); projected caption |
 | 1.13 | `VideoComponent` | `app-video` | Placeholder showing "Screen recording coming soon..." | `src` (optional), `title`, `captions` (WebVTT URL; the video shows only when `src` and `captions` are both set); projected caption |
+| 3.5 | `PageHeaderComponent` | `app-page-header` | `<h1>` with `StatusBadgeComponent` | `heading`, `status` |
 
 One commit per component, in table order:
 
@@ -173,7 +174,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 5.1 Run the `a11y-review` skill across the whole site; fix findings
 - [x] 5.2 Manual keyboard pass at phone, tablet, and desktop widths
 - [x] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
-- [x] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
+- [x] 5.4 Production build; confirm the demo route is excluded (deploy setup moved to Later)
 - [x] 5.5 List every placeholder the owner needs to fill, by page
 - [x] 5.6 Hoverable tooltips: `closeDelay` site-wide and in the tutorial's "after" toolbar, unit and browser tests
 
@@ -271,7 +272,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.7 | Steps with a filled number circle, code blocks named `app.config.ts` and `toolbar.component.html` | Steps as an `<ol>` with a `.badge .rounded-pill .bg-primary` number (hidden from assistive technology) inside each `<h3>`; code tabs named "[file name]"; code shown open with `CodeViewerComponent collapsible=false` | Differs |
 | 4.7 | Watch out opens an `NgbPopover` with Don't, Do instead, Why it matters, and a Got it button | `WatchOutComponent` popover with a single "[Watch out note]" placeholder, per decision 8 | Differs (decided) |
 | 4.9 | Outline caption in a dashed box below the live example | Caption placeholder as a plain paragraph below the example; the live example is the real "after" toolbar with working tooltips | Matches, plus live tooltips |
-| 4.10 | Tabs `toolbar.component.spec.ts` and "[a11y test file]" with placeholder test comments; runner output inside the code block; Test / Protects table with "[Test name]" rows mapped to AC IDs | One open tab, `toolbar.spec.ts`: the real spec that runs in `npm test` (five tests, axe included); runner output as a placeholder line below; Test / Protects table lists the real test names, read from the spec, with an "[Acceptance criteria IDs]" placeholder in each row | Differs |
+| 4.10 | Tabs `toolbar.component.spec.ts` and "[a11y test file]" with placeholder test comments; runner output inside the code block; Test / Protects table with "[Test name]" rows mapped to AC IDs | One open tab, `toolbar.spec.ts`: the real spec that runs in `npm test` (six tests, axe included); runner output as a placeholder line below; Test / Protects table lists the real test names, read from the spec, with an "[Acceptance criteria IDs]" placeholder in each row | Differs |
 | 4.11 | Rows filled in like section 3, "Meets" column with AC IDs and WCAG numbers; video with "Captions" and "Read the transcript" links | Four rows of placeholders marked Pass, "[Criteria and WCAG met]" in the Meets column; `VideoComponent` placeholder with a caption placeholder and no captions or transcript links until a recording exists | Differs |
 | 4.11 | "Acceptance criteria met" box with a check badge per criterion | `.alert-success` box with an `<ul>` of `.badge` items (check icon hidden from assistive technology, plus the ID), one per ticket criterion | Matches |
 | 4.12 | Tutorials 2 and 3 appear only as "Foundations · Planned" cards on Home | Both use `TutorialLayoutComponent` through one `OutlineTutorialComponent`: time and versions placeholder, intro placeholder, numbered `[Heading: …]` sections with On this page, previous/next from the nav order. Set up Bootstrap and ng-bootstrap: installation, imports, project setup. Manual a11y testing replaces the 3.4 outline page and keeps its four topics | Added |

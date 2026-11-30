@@ -18,7 +18,7 @@ The project owner writes all documentation and tutorial content. Claude builds t
 
 **When a task needs written content,** build the structure with placeholders and list in the reply which placeholders the owner needs to fill. Don't offer drafts, "suggested wording", or example sentences, even when asked to be helpful, unless the owner explicitly asks for one in that message.
 
-**The `docs-review` skill** in this repo checks facts only: links and anchors, image paths, file and folder paths, token and class names, commands, and versions. It reports what it finds and doesn't edit the docs, not even to fix a fact.
+**The `docs-review` skill** (`~/.claude/skills/docs-review/`) checks facts only: links and anchors, image paths, file and folder paths, token and class names, commands, and versions. It reports what it finds and doesn't edit the docs, not even to fix a fact.
 
 ## Project
 
@@ -33,6 +33,6 @@ The project owner writes all documentation and tutorial content. Claude builds t
   | `npm run watch` | `ng build --watch --configuration development` |
   | `npm test` | `npm run snippets`, then `ng test` (Vitest with axe-core) |
   | `npm run lint` | `ng lint` (angular-eslint, including template accessibility rules) |
-  | `npm run e2e` | `playwright test` (axe, keyboard, and layout tests at 375, 768, and 1280px) |
+  | `npm run e2e` | `playwright test` (axe, keyboard, layout, overflow, navigation panel, and tooltip hover tests at 375, 768, and 1280px) |
   | `npm run snippets` | `node scripts/snippets.mjs` (copies example source files into `sources.generated.ts`; `-- --check` fails if they are out of date) |
   | `npm run placeholders` | Lists every placeholder by page, through Playwright |

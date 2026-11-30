@@ -54,6 +54,22 @@ describe('ToolbarComponent', () => {
     expect(document.activeElement).toBe(button);
   });
 
+  it('keeps the tooltip open while the pointer moves onto it', async () => {
+    const button = buttons()[2];
+    button.dispatchEvent(new MouseEvent('mouseenter'));
+    await fixture.whenStable();
+    expect(tooltip()?.textContent?.trim()).toBe('Share');
+
+    button.dispatchEvent(new MouseEvent('mouseleave'));
+    tooltip()?.dispatchEvent(new MouseEvent('mouseenter'));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(tooltip()?.textContent?.trim()).toBe('Share');
+
+    tooltip()?.dispatchEvent(new MouseEvent('mouseleave'));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    expect(tooltip()).toBeNull();
+  });
+
   it('has no automated accessibility violations', async () => {
     const { violations } = await axe.run(fixture.nativeElement, {
       runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'],

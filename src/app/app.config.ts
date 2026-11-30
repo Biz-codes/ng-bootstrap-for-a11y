@@ -1,4 +1,10 @@
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import {
+  ApplicationConfig,
+  inject,
+  provideBrowserGlobalErrorListeners,
+  provideEnvironmentInitializer,
+} from '@angular/core';
+import { NgbTooltipConfig } from '@ng-bootstrap/ng-bootstrap';
 import {
   provideRouter,
   TitleStrategy,
@@ -10,6 +16,8 @@ import {
 import { routes } from './app.routes';
 import { SiteTitleStrategy } from './site-title-strategy';
 
+export const TOOLTIP_CLOSE_DELAY_MS = 200;
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -20,5 +28,8 @@ export const appConfig: ApplicationConfig = {
       withRouterConfig({ onSameUrlNavigation: 'reload' }),
     ),
     { provide: TitleStrategy, useExisting: SiteTitleStrategy },
+    provideEnvironmentInitializer(() => {
+      inject(NgbTooltipConfig).closeDelay = TOOLTIP_CLOSE_DELAY_MS;
+    }),
   ],
 };

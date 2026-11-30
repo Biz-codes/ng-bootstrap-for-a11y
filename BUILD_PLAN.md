@@ -29,7 +29,7 @@ The project's professional purpose is to showcase technical writing skills.
 | 9 | Dark mode and header theme toggle | Later | Decided |
 | 10 | Code syntax highlighting | Yes, with highlight.js | Decided |
 | 11 | Hosting and deploy target | TBD | Open |
-| 12 | Hoverable tooltips (WCAG 1.4.13) | `closeDelay` of 200 ms: site-wide through `NgbTooltipConfig` in `app.config.ts`, and set on each button in the tutorial's "after" toolbar. Tutorial 1 covers it as refactor step 4 | Decided |
+| 12 | Hoverable tooltips (WCAG 1.4.13) | `closeDelay` of 200 ms: site-wide through `NgbTooltipConfig` in `app.config.ts`, and set on each button in the tutorial's "after" toolbar. | Decided |
 
 ### Styling rules
 
@@ -175,7 +175,7 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 - [x] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
 - [x] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
 - [x] 5.5 List every placeholder the owner needs to fill, by page
-- [x] 5.6 Hoverable tooltips: `closeDelay` site-wide and in the tutorial's "after" toolbar, refactor step 4, unit and browser tests
+- [x] 5.6 Hoverable tooltips: `closeDelay` site-wide and in the tutorial's "after" toolbar, unit and browser tests
 
 ### Later
 
@@ -277,7 +277,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.12 | Tutorials 2 and 3 appear only as "Foundations · Planned" cards on Home | Both use `TutorialLayoutComponent` through one `OutlineTutorialComponent`: time and versions placeholder, intro placeholder, numbered `[Heading: …]` sections with On this page, previous/next from the nav order. Set up Bootstrap and ng-bootstrap: installation, imports, project setup. Manual a11y testing replaces the 3.4 outline page and keeps its four topics | Added |
 | 5.3 | Side nav column runs the full height of the window | Stopped where the nav links ended on short pages, leaving white below; fixed so the column and the footer reach the bottom of the window | Matches (fixed) |
 | 5.3 | Phone: "Hide code" button spans the width of the example | `.btn-sm` button at its natural width on every screen size | Differs |
-| 5.6 | Section 5 has three refactor steps | Four: step 4 adds `[closeDelay]="200"`, shown as the real `toolbar.html` change, marked Beyond the defaults. "You still add" gains a closeDelay placeholder | Added |
+| 5.6 | "You still add" has two placeholder items | A third: a closeDelay placeholder for WCAG 1.4.13 | Added |
 
 ## Open questions
 

@@ -20,21 +20,6 @@ const placeholderFile: CodeFile = {
   added: [2],
 };
 
-const closeDelayFile: CodeFile = {
-  name: 'toolbar.html',
-  language: 'xml',
-  code: [
-    '<button',
-    '  type="button"',
-    '  class="btn btn-outline-secondary"',
-    '  aria-label="Edit"',
-    '  ngbTooltip="Edit"',
-    '  [closeDelay]="200"',
-    '>',
-  ].join('\n'),
-  added: [6],
-};
-
 export const SCREENSHOT_CALLOUTS: readonly ScreenshotCallout[] = [
   { x: 30, y: 30 },
   { x: 65, y: 60 },
@@ -44,5 +29,4 @@ export const REFACTOR_STEPS: readonly RefactorStep[] = [
   { number: 1, files: [placeholderFile], beyondDefaults: false, watchOut: false, screenshot: true },
   { number: 2, files: [placeholderFile], beyondDefaults: true, watchOut: true, screenshot: false },
   { number: 3, files: [placeholderFile], beyondDefaults: true, watchOut: false, screenshot: true },
-  { number: 4, files: [closeDelayFile], beyondDefaults: true, watchOut: false, screenshot: false },
 ];

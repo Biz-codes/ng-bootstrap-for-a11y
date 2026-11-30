@@ -243,13 +243,12 @@ describe('AccessibleTooltipsComponent', () => {
     const section = () => page.element.querySelector<HTMLElement>('#refactor')!;
     const steps = () => [...section().querySelectorAll(':scope ol > li')];
 
-    it('has four placeholder steps as an ordered list, each with an h3', () => {
-      expect(steps()).toHaveLength(4);
+    it('has three placeholder steps as an ordered list, each with an h3', () => {
+      expect(steps()).toHaveLength(3);
       expect(steps().map((step) => textOf(step.querySelector('h3')))).toEqual([
         '1 [Step 1 title: imperative verb + object]',
         '2 [Step 2 title: imperative verb + object]',
         '3 [Step 3 title: imperative verb + object]',
-        '4 [Step 4 title: imperative verb + object]',
       ]);
     });
 
@@ -271,25 +270,18 @@ describe('AccessibleTooltipsComponent', () => {
     });
 
     it('shows each step code open, with the added line marked', () => {
-      const added = steps().map((step) => {
+      for (const step of steps()) {
         const viewer = step.querySelector('app-code-viewer')!;
         expect(textOf(viewer)).not.toContain('View code');
-        return viewer.querySelector('code .bg-success-subtle')?.textContent;
-      });
-      expect(added.slice(0, 3)).toEqual(
-        Array(3).fill('+ <!-- [Added line: the change this step makes] -->'),
-      );
-      expect(added[3]).toBe('+   [closeDelay]="200"');
+        expect(viewer.querySelector('code .bg-success-subtle')?.textContent).toContain(
+          '[Added line: the change this step makes]',
+        );
+      }
     });
 
-    it('names toolbar.html as the file step 4 changes', () => {
-      const tabs = [...steps()[3].querySelectorAll('app-code-viewer [role="tab"]')].map(textOf);
-      expect(tabs).toEqual(['toolbar.html']);
-    });
-
-    it('marks steps 2, 3 and 4 as Beyond the defaults', () => {
+    it('marks steps 2 and 3 as Beyond the defaults', () => {
       const flagged = steps().map((step) => textOf(step).includes('Beyond the defaults'));
-      expect(flagged).toEqual([false, true, true, true]);
+      expect(flagged).toEqual([false, true, true]);
     });
 
     it('puts a Watch out on step 2 with placeholder content', () => {
@@ -298,13 +290,12 @@ describe('AccessibleTooltipsComponent', () => {
         null,
         'Watch out: [The mistake, in 6 words or fewer]',
         null,
-        null,
       ]);
     });
 
     it('shows screenshots with alt and caption placeholders on steps 1 and 3', () => {
       const shots = steps().map((step) => step.querySelector('app-screenshot'));
-      expect(shots.map((shot) => shot !== null)).toEqual([true, false, true, false]);
+      expect(shots.map((shot) => shot !== null)).toEqual([true, false, true]);
       for (const shot of [shots[0]!, shots[2]!]) {
         expect(shot.querySelector('[role="img"]')?.getAttribute('aria-label')).toBe(
           '[Alt text: what to notice in the UI after this step]',

@@ -233,6 +233,7 @@ describe('AccessibleTooltipsComponent', () => {
         [
           '[What the directive does not do for you, e.g. the accessible name]',
           '[Anything else the defaults leave out]',
+          '[Hoverable: what closeDelay adds for WCAG 1.4.13]',
         ],
       ]);
     });
@@ -331,7 +332,7 @@ describe('AccessibleTooltipsComponent', () => {
 
     it('keeps the caption placeholder below the example', () => {
       expect(textOf(example().nextElementSibling)).toBe(
-        '[What changed, in one sentence, and how to try it: Tab to a button, hover, press Escape]',
+        '[What changed, in one sentence, and how to try it: Tab to a button, hover, move the pointer onto the tooltip, press Escape]',
       );
     });
 
@@ -373,6 +374,7 @@ describe('AccessibleTooltipsComponent', () => {
           'hides the icons from assistive technology',
           'shows the tooltip on keyboard focus, not only on hover',
           'closes the tooltip with Escape without moving focus',
+          'keeps the tooltip open while the pointer moves onto it',
           'has no automated accessibility violations',
         ].map((name) => [name, '[Acceptance criteria IDs]']),
       );

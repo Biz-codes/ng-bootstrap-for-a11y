@@ -13,7 +13,8 @@
     "test": "ng test",
     "lint": "ng lint",
     "prepare": "husky",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "placeholders": "PLACEHOLDERS=1 playwright test placeholders --project=desktop --reporter=line"
   },
   "private": true,
   "packageManager": "npm@11.13.0",

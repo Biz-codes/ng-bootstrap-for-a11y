@@ -113,7 +113,7 @@
 |-----------|-----------|
 | Side nav | `.nav .nav-pills .flex-column` |
 | Tabbed code viewer | `ngbNav` with `.nav-tabs`, shown and hidden with `ngbCollapse` |
-| Watch out button and dialog | `.btn .btn-warning .rounded-pill`, opening `NgbModal` |
+| Watch out button and dialog | `.btn .btn-warning .rounded-pill`, opening `ngbPopover` |
 | Callouts (Note, Tip, result) | `.alert-primary`, `.alert-info`, `.alert-success` |
 | Pass and fail labels | `.badge` with an icon and a word |
 | Test results | `.table` inside `.table-responsive` |

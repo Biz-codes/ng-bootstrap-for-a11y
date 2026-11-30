@@ -29,6 +29,7 @@ The project's professional purpose is to showcase technical writing skills.
 | 9 | Dark mode and header theme toggle | Later | Decided |
 | 10 | Code syntax highlighting | Yes, with highlight.js | Decided |
 | 11 | Hosting and deploy target | TBD | Open |
+| 12 | Hoverable tooltips (WCAG 1.4.13) | `closeDelay` of 200 ms: site-wide through `NgbTooltipConfig` in `app.config.ts`, and set on each button in the tutorial's "after" toolbar. | Decided |
 
 ### Styling rules
 
@@ -60,7 +61,7 @@ Every tutorial frames a refactor as a ticket.
 1. **Ticket:** a mock work ticket with a summary, acceptance criteria, and links to the relevant ng-bootstrap docs and WCAG success criteria. Use a generic ticket design, not a copy of Jira's branding.
 2. **Current implementation:** a working example of the code before the refactor. A button opens the code files in tabs, similar to the ng-bootstrap docs.
 3. **Manual a11y testing (before):** a demonstration of manual testing that exposes the issues. Lists issues and conatins embedded video (will do later - for now show "Screen recording coming soon...").
-4. **"Unboxing":** the accessibility improvements you get just by using the ng-bootstrap component/directive with its defaults.
+4. **"Unboxing":** the accessibility improvements you get just by using the ng-bootstrap component/directive with its defaults, as shown in ng-bootstrap documentation.
 5. **Refactor, step by step:** with screenshots. Draws attention to what you must add beyond what comes in the box.
    - **WATCH OUT** icons appear throughout. Each opens a popup about a common mistake.
 6. **Final implementation:** a working example of the finished code, with the same button for viewing code.
@@ -169,15 +170,18 @@ Tutorial 1 is assembled from Phase 1 components, one commit per step:
 
 ### Phase 5: Check and ship
 
-- [ ] 5.1 Run the `a11y-review` skill across the whole site; fix findings
-- [ ] 5.2 Manual keyboard pass at phone, tablet, and desktop widths
-- [ ] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
-- [ ] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
-- [ ] 5.5 List every placeholder the owner needs to fill, by page
+- [x] 5.1 Run the `a11y-review` skill across the whole site; fix findings
+- [x] 5.2 Manual keyboard pass at phone, tablet, and desktop widths
+- [x] 5.3 Compare each screen and the 1.14 demo route with the mockups; list differences for the owner
+- [x] 5.4 Production build and deploy setup (pending hosting decision); confirm the demo route is excluded
+- [x] 5.5 List every placeholder the owner needs to fill, by page
+- [x] 5.6 Hoverable tooltips: `closeDelay` site-wide and in the tutorial's "after" toolbar, unit and browser tests
 
 ### Later
 
 - [ ] Video-hosting/deploy target decisions and record videos 
+- [ ] Deploy setup, once hosting is decided (the host must serve `index.html` for every route)
+- [ ] Owner's manual testing pass: screen readers (NVDA, JAWS), keyboard, zoom
 - [ ] Dark mode palette, contrast-checked
 - [ ] Header theme toggle with `aria-label` and `ngbTooltip`
 
@@ -217,7 +221,7 @@ Running list for 5.3 and a possible wireframe revision.
 | 1.7 | No grouping semantics | Frame is `role="group"` named by its label | Added, not visible |
 | 1.7 | Frame clips its content (`overflow: hidden`) | Only the code viewer is clipped (`.rounded-bottom .overflow-hidden`), so demo tooltips aren't cut off | Differs, not visible |
 | 1.8 | `.btn-warning .rounded-pill`, warning icon plus "Watch out", `aria-label="Watch out: [mistake]"`, 36px tall | Same classes, icon, label, and `aria-label` pattern; 46px tall | Matches, larger |
-| 1.8 | Opens an `NgbModal` dialog: header with icon, title, and Close; Don't / Do instead / Why it matters; "Got it" button | `ngbPopover` (decision 8) holding only the projected short note: no header, no buttons; opens and closes on click, closes on Escape or a click outside | Differs (owner's choice) |
+| 1.8 | Opens an `NgbPopover`: header with icon, title, and Close; Don't / Do instead / Why it matters; "Got it" button | `ngbPopover` (decision 8) holding only the projected short note: no header, no buttons; opens and closes on click, closes on Escape or a click outside | Differs (owner's choice) |
 | 1.8 | `aria-haspopup="dialog"` | `aria-expanded`; popover described to the button with `aria-describedby` while open, rendered right after the button | Differs, not visible |
 | 1.9 | Note: `#EDE9FE` background, `#4C1D95` text, `#C4B5FD` border, bold "Note:" | `.alert-primary` from the palette tokens, bold "Note:" | Matches |
 | 1.9 | Tip: `#E6F4F2` background, `#0F4F4A` text, `#99D1CB` border | `.alert-info` computed from `$info`: `#CFE4E2` background, `#062F2C` text | Differs slightly |
@@ -265,12 +269,15 @@ Running list for 5.3 and a possible wireframe revision.
 | 4.5 | Screenshot placeholder ("[Screenshot: screen reader speech output for the toolbar]") with a caption | `VideoComponent` placeholder ("Screen recording coming soon...") with a caption placeholder, as the plan specifies | Differs |
 | 4.6 | "In the box" and "You still add" cards (`.card .border-info-subtle` / `.border-warning-subtle`) with a check or plus icon on each list item | Two new `CalloutComponent` types, `in-the-box` (`.alert-info`, box icon) and `still-add` (`.alert-warning`, plus icon), side by side from `md`; one icon beside the label, plain bullets on the items | Differs |
 | 4.7 | Steps with a filled number circle, code blocks named `app.config.ts` and `toolbar.component.html` | Steps as an `<ol>` with a `.badge .rounded-pill .bg-primary` number (hidden from assistive technology) inside each `<h3>`; code tabs named "[file name]"; code shown open with `CodeViewerComponent collapsible=false` | Differs |
-| 4.7 | Watch out opens an `NgbModal` with Don't, Do instead, Why it matters, and a Got it button | `WatchOutComponent` popover with a single "[Watch out note]" placeholder, per decision 8 | Differs (decided) |
+| 4.7 | Watch out opens an `NgbPopover` with Don't, Do instead, Why it matters, and a Got it button | `WatchOutComponent` popover with a single "[Watch out note]" placeholder, per decision 8 | Differs (decided) |
 | 4.9 | Outline caption in a dashed box below the live example | Caption placeholder as a plain paragraph below the example; the live example is the real "after" toolbar with working tooltips | Matches, plus live tooltips |
 | 4.10 | Tabs `toolbar.component.spec.ts` and "[a11y test file]" with placeholder test comments; runner output inside the code block; Test / Protects table with "[Test name]" rows mapped to AC IDs | One open tab, `toolbar.spec.ts`: the real spec that runs in `npm test` (five tests, axe included); runner output as a placeholder line below; Test / Protects table lists the real test names, read from the spec, with an "[Acceptance criteria IDs]" placeholder in each row | Differs |
 | 4.11 | Rows filled in like section 3, "Meets" column with AC IDs and WCAG numbers; video with "Captions" and "Read the transcript" links | Four rows of placeholders marked Pass, "[Criteria and WCAG met]" in the Meets column; `VideoComponent` placeholder with a caption placeholder and no captions or transcript links until a recording exists | Differs |
 | 4.11 | "Acceptance criteria met" box with a check badge per criterion | `.alert-success` box with an `<ul>` of `.badge` items (check icon hidden from assistive technology, plus the ID), one per ticket criterion | Matches |
 | 4.12 | Tutorials 2 and 3 appear only as "Foundations · Planned" cards on Home | Both use `TutorialLayoutComponent` through one `OutlineTutorialComponent`: time and versions placeholder, intro placeholder, numbered `[Heading: …]` sections with On this page, previous/next from the nav order. Set up Bootstrap and ng-bootstrap: installation, imports, project setup. Manual a11y testing replaces the 3.4 outline page and keeps its four topics | Added |
+| 5.3 | Side nav column runs the full height of the window | Stopped where the nav links ended on short pages, leaving white below; fixed so the column and the footer reach the bottom of the window | Matches (fixed) |
+| 5.3 | Phone: "Hide code" button spans the width of the example | `.btn-sm` button at its natural width on every screen size | Differs |
+| 5.6 | "You still add" has two placeholder items | A third: a closeDelay placeholder for WCAG 1.4.13 | Added |
 
 ## Open questions
 
